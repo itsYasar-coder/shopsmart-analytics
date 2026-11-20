@@ -9,7 +9,13 @@ import type {
   Product,
   ProductStatus,
 } from '../types'
-import { categories as mockCategories, mockCustomers, mockOrders, mockProducts } from '../data/mockData'
+import {
+  categories as mockCategories,
+  mockCustomers,
+  mockOrders,
+  mockProducts,
+} from '../data/mockData'
+import { fetchEntitySnapshot } from '../services/api'
 
 export interface ProductInput {
   name: string
@@ -21,32 +27,112 @@ export interface ProductInput {
   status: ProductStatus
 }
 
+type DataSource = 'live' | 'demo'
+
 interface AppDataContextValue {
   products: Product[]
   orders: Order[]
   customers: Customer[]
   categories: Category[]
   isLoading: boolean
+  /** Set when the API cannot be reached (backend down or database down). */
+  loadError: string | null
+  /** 'live' = rows fetched from the MySQL-backed API; 'demo' = bundled mock data. */
+  dataSource: DataSource | null
   addProduct: (input: ProductInput) => void
   updateProduct: (id: string, input: ProductInput) => void
   deleteProduct: (id: string) => void
   updateOrderStatus: (orderId: string, status: OrderStatus) => void
   updatePaymentStatus: (orderId: string, status: PaymentStatus) => void
   resetData: () => void
+  retryLoad: () => void
+  switchToDemo: () => void
 }
 
 const AppDataContext = createContext<AppDataContextValue | null>(null)
 
+/**
+ * Application data layer.
+ *
+ * Live mode loads entities from the Express/MySQL API. The database user is
+ * SELECT-only, so create/update/delete mutations stay in session memory —
+ * they are labelled as session changes and "Reset data" re-fetches the live
+ * snapshot.
+ *
+ * If the API is unreachable the provider exposes loadError and empty data;
+ * it NEVER silently falls back to mock data. Demo data loads only through
+ * the explicit switchToDemo action, and the layout footer + banner always
+ * show which source is active.
+ */
 export function AppDataProvider({ children }: { children: ReactNode }) {
-  const [products, setProducts] = useState<Product[]>(mockProducts)
-  const [orders, setOrders] = useState<Order[]>(mockOrders)
+  const [dataSource, setDataSource] = useState<DataSource | null>(null)
+  const [products, setProducts] = useState<Product[]>([])
+  const [orders, setOrders] = useState<Order[]>([])
+  const [customers, setCustomers] = useState<Customer[]>([])
+  const [categories, setCategories] = useState<Category[]>([])
   const [isLoading, setIsLoading] = useState(true)
+  const [loadError, setLoadError] = useState<string | null>(null)
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => setIsLoading(false), 550)
-    return () => window.clearTimeout(timer)
+  const applySnapshot = useCallback(
+    (snapshot: {
+      categories: Category[]
+      products: Product[]
+      customers: Customer[]
+      orders: Order[]
+    }, source: DataSource) => {
+      setCategories(snapshot.categories)
+      setProducts(snapshot.products)
+      setCustomers(snapshot.customers)
+      setOrders(snapshot.orders)
+      setDataSource(source)
+      setLoadError(null)
+    },
+    [],
+  )
+
+  const loadLive = useCallback(async () => {
+    setIsLoading(true)
+    setLoadError(null)
+    try {
+      const snapshot = await fetchEntitySnapshot()
+      applySnapshot(snapshot, 'live')
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : 'Unknown error while loading data')
+    } finally {
+      setIsLoading(false)
+    }
+  }, [applySnapshot])
+
+  const loadDemo = useCallback(() => {
+    setIsLoading(true)
+    setLoadError(null)
+    setCategories(mockCategories)
+    setProducts(mockProducts)
+    setCustomers(mockCustomers)
+    setOrders(mockOrders)
+    setDataSource('demo')
+    setIsLoading(false)
   }, [])
 
+  useEffect(() => {
+    void loadLive()
+  }, [loadLive])
+
+  const retryLoad = useCallback(() => {
+    void loadLive()
+  }, [loadLive])
+
+  const switchToDemo = useCallback(() => {
+    loadDemo()
+  }, [loadDemo])
+
+  const resetData = useCallback(() => {
+    if (dataSource === 'demo') loadDemo()
+    else void loadLive()
+  }, [dataSource, loadDemo, loadLive])
+
+  // Session-only mutations: the database user is SELECT-only, so these
+  // changes live in memory for this session and reset on re-fetch.
   const addProduct = useCallback((input: ProductInput) => {
     setProducts((current) => {
       const nextNumber =
@@ -85,35 +171,40 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     )
   }, [])
 
-  const resetData = useCallback(() => {
-    setProducts(mockProducts)
-    setOrders(mockOrders)
-  }, [])
-
   const value = useMemo<AppDataContextValue>(
     () => ({
       products,
       orders,
-      customers: mockCustomers,
-      categories: mockCategories,
+      customers,
+      categories,
       isLoading,
+      loadError,
+      dataSource,
       addProduct,
       updateProduct,
       deleteProduct,
       updateOrderStatus,
       updatePaymentStatus,
       resetData,
+      retryLoad,
+      switchToDemo,
     }),
     [
       products,
       orders,
+      customers,
+      categories,
       isLoading,
+      loadError,
+      dataSource,
       addProduct,
       updateProduct,
       deleteProduct,
       updateOrderStatus,
       updatePaymentStatus,
       resetData,
+      retryLoad,
+      switchToDemo,
     ],
   )
 

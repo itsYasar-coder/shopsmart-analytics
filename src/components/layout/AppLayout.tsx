@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Sidebar } from './Sidebar'
 import { Topbar } from './Topbar'
+import { Button } from '../ui/Button'
 import { getPageMeta } from '../../config/navigation'
+import { useAppData } from '../../context/AppDataProvider'
 import { cn } from '../../lib/cn'
 
 const STORAGE_KEY = 'shopsmart-sidebar-collapsed'
@@ -19,6 +21,7 @@ export function AppLayout() {
   const [collapsed, setCollapsed] = useState(readCollapsed)
   const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
+  const { dataSource, loadError, retryLoad, switchToDemo } = useAppData()
 
   useEffect(() => {
     try {
@@ -67,6 +70,24 @@ export function AppLayout() {
       >
         <Topbar onOpenMobile={() => setMobileOpen(true)} />
 
+        {loadError !== null && (
+          <div className="mx-auto w-full max-w-[1600px] px-4 pt-4 sm:px-6 lg:px-7">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/40 bg-danger-soft px-4 py-3">
+              <p className="text-[13px] text-ink-soft">
+                <span className="font-semibold text-ink">Cannot reach the API.</span> {loadError}
+              </p>
+              <div className="flex items-center gap-2">
+                <Button size="sm" onClick={retryLoad}>
+                  Retry
+                </Button>
+                <Button size="sm" variant="soft" onClick={switchToDemo}>
+                  Use demo data
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
         <main
           id="main-content"
           tabIndex={-1}
@@ -80,8 +101,19 @@ export function AppLayout() {
         <footer className="mx-auto flex w-full max-w-[1600px] flex-col items-center justify-between gap-1.5 border-t border-line px-4 py-4 text-[11.5px] text-muted sm:flex-row sm:px-6 lg:px-7">
           <p>© 2026 ShopSmart Analytics · E-Commerce Business Intelligence</p>
           <p className="flex items-center gap-1.5">
-            <span className="size-1.5 rounded-full bg-emerald-500" />
-            Frontend demo · mock data only
+            <span
+              className={cn(
+                'size-1.5 rounded-full',
+                dataSource === 'live' && 'bg-emerald-500',
+                dataSource === 'demo' && 'bg-amber-500',
+                dataSource === null && 'bg-muted',
+              )}
+            />
+            {dataSource === 'live'
+              ? 'Live database · shopsmart_analytics (read-only)'
+              : dataSource === 'demo'
+                ? 'Demo mode · mock data'
+                : 'Data source not loaded'}
           </p>
         </footer>
       </div>

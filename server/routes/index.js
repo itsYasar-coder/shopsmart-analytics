@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { checkConnection } from '../config/db.js'
 import { analyticsRouter } from './analytics.routes.js'
 import { ordersRouter } from './orders.routes.js'
+import { entitiesRouter } from './entities.routes.js'
 
 export const apiRouter = Router()
 
@@ -23,3 +24,4 @@ apiRouter.get('/health', async (req, res) => {
 
 apiRouter.use('/analytics', analyticsRouter)
 apiRouter.use('/orders', ordersRouter)
+apiRouter.use('/entities', entitiesRouter)
