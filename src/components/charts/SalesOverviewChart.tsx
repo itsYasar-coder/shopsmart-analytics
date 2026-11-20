@@ -55,7 +55,17 @@ export function SalesOverviewChart({
             dy={8}
           />
           <YAxis
+            yAxisId="left"
             tick={{ fill: theme.axis, fontSize: 11 }}
+            tickLine={false}
+            axisLine={false}
+            tickFormatter={(value: number) => formatCompactCurrency(value)}
+            width={54}
+          />
+          <YAxis
+            yAxisId="right"
+            orientation="right"
+            tick={{ fill: theme.profit, fontSize: 11 }}
             tickLine={false}
             axisLine={false}
             tickFormatter={(value: number) => formatCompactCurrency(value)}
@@ -72,8 +82,9 @@ export function SalesOverviewChart({
             formatter={(value) => <span style={{ color: theme.muted }}>{value}</span>}
           />
           <Bar
+            yAxisId="left"
             dataKey="revenue"
-            name="Revenue"
+            name="Revenue · left axis"
             fill={`url(#${gradientId})`}
             radius={[5, 5, 0, 0]}
             maxBarSize={30}
@@ -82,9 +93,10 @@ export function SalesOverviewChart({
           />
           {showProfit ? (
             <Line
+              yAxisId="right"
               type="monotone"
               dataKey="profit"
-              name="Profit"
+              name="Profit · right axis"
               stroke={theme.profit}
               strokeWidth={2.2}
               dot={false}
@@ -95,9 +107,10 @@ export function SalesOverviewChart({
           ) : null}
           {showPrevious ? (
             <Line
+              yAxisId="left"
               type="monotone"
               dataKey="previousRevenue"
-              name="Previous period"
+              name="Previous period · left axis"
               stroke={theme.previous}
               strokeWidth={1.6}
               strokeDasharray="5 5"

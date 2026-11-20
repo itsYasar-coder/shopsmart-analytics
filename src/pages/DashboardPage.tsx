@@ -24,7 +24,7 @@ import { SalesOverviewChart } from '../components/charts/SalesOverviewChart'
 import { DonutChart } from '../components/charts/DonutChart'
 import { Card, CardHeader } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
-import { Badge, OrderStatusBadge } from '../components/ui/Badge'
+import { Badge, OrderStatusBadge, PaymentStatusBadge } from '../components/ui/Badge'
 import { ProductThumb } from '../components/ui/ProductThumb'
 import { Progress } from '../components/ui/Progress'
 import { Avatar } from '../components/ui/Avatar'
@@ -428,7 +428,10 @@ export function DashboardPage() {
                         </span>
                       </Td>
                       <Td>
-                        <OrderStatusBadge status={order.orderStatus} />
+                        <div className="flex flex-col items-start gap-1">
+                          <OrderStatusBadge status={order.orderStatus} />
+                          <PaymentStatusBadge status={order.paymentStatus} />
+                        </div>
                       </Td>
                     </Tr>
                   )
