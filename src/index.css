@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* Self-hosted Inter variable font — no network needed (works offline for demos) */
+@import '@fontsource-variable/inter';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -93,7 +95,7 @@
   --color-violet-soft: var(--violet-soft);
   --color-teal: var(--teal);
   --color-teal-soft: var(--teal-soft);
-  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --shadow-card: var(--shadow-card);
   --shadow-pop: var(--shadow-pop);
 }
