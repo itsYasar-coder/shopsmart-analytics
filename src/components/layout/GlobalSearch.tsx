@@ -124,7 +124,7 @@ export function GlobalSearch({ open, onClose }: GlobalSearchProps) {
             className="h-14 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-muted/80"
             aria-label="Search the workspace"
           />
-          <kbd className="hidden rounded-md border border-line bg-soft px-1.5 py-0.5 text-[10px] font-semibold text-muted sm:block">
+          <kbd className="hidden rounded-md border border-line bg-soft px-1.5 py-0.5 text-[11px] font-semibold text-muted sm:block">
             ESC
           </kbd>
           <button
@@ -140,7 +140,7 @@ export function GlobalSearch({ open, onClose }: GlobalSearchProps) {
         <div className="max-h-[58vh] overflow-y-auto p-2">
           {!term ? (
             <div className="p-2">
-              <p className="px-2 pb-2 text-[10px] font-semibold tracking-[0.1em] text-muted uppercase">
+              <p className="px-2 pb-2 text-[11px] font-semibold tracking-[0.1em] text-muted uppercase">
                 Quick navigation
               </p>
               <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
@@ -161,7 +161,7 @@ export function GlobalSearch({ open, onClose }: GlobalSearchProps) {
                   )
                 })}
               </div>
-              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-2 pt-3 text-[10.5px] text-muted">
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line px-2 pt-3 text-[11.5px] text-muted">
                 <span className="flex items-center gap-1">
                   <CornerDownLeft className="size-3" /> Open first result
                 </span>
@@ -184,7 +184,7 @@ export function GlobalSearch({ open, onClose }: GlobalSearchProps) {
             <div className="space-y-2">
               {results.products.length > 0 ? (
                 <section>
-                  <p className="px-2.5 py-1.5 text-[10px] font-semibold tracking-[0.1em] text-muted uppercase">
+                  <p className="px-2.5 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-muted uppercase">
                     Products
                   </p>
                   {results.products.map((product) => (
@@ -199,7 +199,7 @@ export function GlobalSearch({ open, onClose }: GlobalSearchProps) {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[12.5px] font-semibold text-ink">{product.name}</span>
-                        <span className="block text-[10.5px] text-muted">
+                        <span className="block text-[11.5px] text-muted">
                           {product.category} · {formatCurrency(product.price)}
                         </span>
                       </span>
@@ -211,7 +211,7 @@ export function GlobalSearch({ open, onClose }: GlobalSearchProps) {
 
               {results.orders.length > 0 ? (
                 <section>
-                  <p className="px-2.5 py-1.5 text-[10px] font-semibold tracking-[0.1em] text-muted uppercase">
+                  <p className="px-2.5 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-muted uppercase">
                     Orders
                   </p>
                   {results.orders.map((order) => (
@@ -226,7 +226,7 @@ export function GlobalSearch({ open, onClose }: GlobalSearchProps) {
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[12.5px] font-semibold text-ink">{order.id}</span>
-                        <span className="block text-[10.5px] text-muted">
+                        <span className="block text-[11.5px] text-muted">
                           {customerMap.get(order.customerId)?.name ?? 'Customer'} · {formatCurrency(order.total)}
                         </span>
                       </span>
@@ -238,7 +238,7 @@ export function GlobalSearch({ open, onClose }: GlobalSearchProps) {
 
               {results.customers.length > 0 ? (
                 <section>
-                  <p className="px-2.5 py-1.5 text-[10px] font-semibold tracking-[0.1em] text-muted uppercase">
+                  <p className="px-2.5 py-1.5 text-[11px] font-semibold tracking-[0.1em] text-muted uppercase">
                     Customers
                   </p>
                   {results.customers.map((customer) => (
@@ -251,7 +251,7 @@ export function GlobalSearch({ open, onClose }: GlobalSearchProps) {
                       <Avatar name={customer.name} size="sm" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[12.5px] font-semibold text-ink">{customer.name}</span>
-                        <span className="block text-[10.5px] text-muted">
+                        <span className="block text-[11.5px] text-muted">
                           {customer.city} · {customer.email}
                         </span>
                       </span>
@@ -265,10 +265,10 @@ export function GlobalSearch({ open, onClose }: GlobalSearchProps) {
         </div>
 
         <div className="flex items-center justify-between border-t border-line bg-soft px-4 py-2.5">
-          <span className="text-[10.5px] text-muted">
+          <span className="text-[11.5px] text-muted">
             {term ? `${totalResults} result${totalResults === 1 ? '' : 's'} found` : 'Search across your entire store'}
           </span>
-          <span className="flex items-center gap-1.5 text-[10px] text-muted">
+          <span className="flex items-center gap-1.5 text-[11px] text-muted">
             <LayoutDashboard className="size-3" />
             {getPageMeta(window.location.pathname).title}
           </span>

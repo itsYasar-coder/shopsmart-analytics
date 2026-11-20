@@ -56,7 +56,7 @@ export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
               <span className="block truncate text-[15px] font-bold tracking-tight text-white">
                 ShopSmart
               </span>
-              <span className="block text-[10px] font-semibold tracking-[0.16em] text-[#7d95b5] uppercase">
+              <span className="block text-[11px] font-semibold tracking-[0.16em] text-[#7d95b5] uppercase">
                 Analytics
               </span>
             </span>
@@ -139,10 +139,10 @@ export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
                 </span>
                 <p className="text-[11.5px] font-semibold text-white">Store health</p>
               </div>
-              <p className="mt-2 text-[10.5px] leading-relaxed text-[#8ea5c2]">
+              <p className="mt-2 text-[11.5px] leading-relaxed text-[#8ea5c2]">
                 All systems operational. Your store is syncing beautifully.
               </p>
-              <div className="mt-2.5 flex items-center gap-1.5 text-[10px] font-medium text-emerald-300">
+              <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-medium text-emerald-300">
                 <CircleDot className="size-3" />
                 Live · synced 2 min ago
               </div>
@@ -163,7 +163,7 @@ export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
             <Avatar name={currentUser.name} size="sm" className="ring-2 ring-white/10" />
             <div className={cn('min-w-0 flex-1', collapsed && 'lg:hidden')}>
               <p className="truncate text-[12px] font-semibold text-white">{currentUser.name}</p>
-              <p className="truncate text-[10px] text-[#7d95b5]">{currentUser.role}</p>
+              <p className="truncate text-[11px] text-[#7d95b5]">{currentUser.role}</p>
             </div>
             <ChevronsLeft className={cn('size-3.5 text-[#6c83a1]', collapsed && 'lg:hidden')} />
           </NavLink>

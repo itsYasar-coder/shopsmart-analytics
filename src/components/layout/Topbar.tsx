@@ -98,7 +98,7 @@ export function Topbar({ onOpenMobile }: TopbarProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-30 border-b border-line bg-surface">
         <div className="flex flex-wrap items-center gap-2 px-4 py-2.5 sm:h-16 sm:flex-nowrap sm:gap-3 sm:px-6 sm:py-0 lg:px-7">
           <button
             type="button"
@@ -110,7 +110,7 @@ export function Topbar({ onOpenMobile }: TopbarProps) {
           </button>
 
           <div className="order-2 min-w-0 flex-1 sm:order-none lg:flex-none">
-            <div className="hidden items-center gap-1 text-[10px] font-medium text-muted sm:flex">
+            <div className="hidden items-center gap-1 text-[11px] font-medium text-muted sm:flex">
               <span>ShopSmart</span>
               <ChevronRight className="size-2.5" />
               <span>{meta.description}</span>
@@ -161,7 +161,7 @@ export function Topbar({ onOpenMobile }: TopbarProps) {
               {dateOpen ? (
                 <div className="absolute right-0 z-50 mt-2 w-[min(calc(100vw-2rem),19rem)] overflow-hidden rounded-xl border border-line bg-surface shadow-pop animate-scale-in max-sm:fixed max-sm:inset-x-3 max-sm:top-full max-sm:mt-1 max-sm:w-auto">
                   <div className="border-b border-line px-3.5 py-3">
-                    <p className="text-[10px] font-semibold tracking-[0.1em] text-muted uppercase">Reporting period</p>
+                    <p className="text-[11px] font-semibold tracking-[0.1em] text-muted uppercase">Reporting period</p>
                     <p className="mt-0.5 text-xs font-medium text-ink">{range.label.split('·')[1]?.trim()}</p>
                   </div>
                   <div className="space-y-0.5 p-1.5">
@@ -180,13 +180,13 @@ export function Topbar({ onOpenMobile }: TopbarProps) {
                       >
                         <span>
                           <span className="block text-xs font-semibold text-ink">{option.label}</span>
-                          <span className="block text-[10px] text-muted">{option.hint}</span>
+                          <span className="block text-[11px] text-muted">{option.hint}</span>
                         </span>
                         {range.preset === option.value ? <Check className="size-3.5 text-brand" /> : null}
                       </button>
                     ))}
                   </div>
-                  <p className="border-t border-line bg-soft px-3.5 py-2 text-[10px] text-muted">
+                  <p className="border-t border-line bg-soft px-3.5 py-2 text-[11px] text-muted">
                     Applies to dashboard, analytics and reports.
                   </p>
                 </div>
@@ -214,7 +214,7 @@ export function Topbar({ onOpenMobile }: TopbarProps) {
                   <div className="flex items-center justify-between border-b border-line px-4 py-3">
                     <div>
                       <p className="text-[13px] font-semibold text-ink">Notifications</p>
-                      <p className="text-[10px] text-muted">{unread} unread updates</p>
+                      <p className="text-[11px] text-muted">{unread} unread updates</p>
                     </div>
                     <button
                       type="button"
@@ -223,7 +223,7 @@ export function Topbar({ onOpenMobile }: TopbarProps) {
                           current.map((notification) => ({ ...notification, unread: false })),
                         )
                       }
-                      className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-brand hover:text-brand-strong"
+                      className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-brand hover:text-brand-strong"
                     >
                       <CheckCheck className="size-3" />
                       Mark all read
@@ -245,7 +245,7 @@ export function Topbar({ onOpenMobile }: TopbarProps) {
                           </span>
                           <div className="min-w-0">
                             <p className="text-[11.5px] font-semibold text-ink">{notification.title}</p>
-                            <p className="mt-0.5 text-[10.5px] leading-relaxed text-muted">{notification.description}</p>
+                            <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">{notification.description}</p>
                             <p className="mt-1 text-[9.5px] text-muted/80">{notification.time}</p>
                           </div>
                           {notification.unread ? <span className="mt-1 ml-auto size-1.5 shrink-0 rounded-full bg-brand" /> : null}
@@ -302,7 +302,7 @@ export function Topbar({ onOpenMobile }: TopbarProps) {
                     <Avatar name={currentUser.name} size="md" />
                     <div className="min-w-0">
                       <p className="truncate text-[12px] font-semibold text-ink">{currentUser.name}</p>
-                      <p className="truncate text-[10px] text-muted">{currentUser.email}</p>
+                      <p className="truncate text-[11px] text-muted">{currentUser.email}</p>
                     </div>
                   </div>
                   <div className="p-1.5">

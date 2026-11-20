@@ -220,7 +220,7 @@ export function OrdersPage() {
             <Badge tone="brand" dot>
               Order operations
             </Badge>
-            <span className="text-[10.5px] font-medium text-muted">{range.label.split('·')[1]?.trim()}</span>
+            <span className="text-[11.5px] font-medium text-muted">{range.label.split('·')[1]?.trim()}</span>
           </div>
         }
         title="Orders"
@@ -363,7 +363,7 @@ export function OrdersPage() {
                     <Tr key={order.id} interactive onClick={() => openOrder(order)}>
                       <Td>
                         <p className="font-semibold text-brand">{order.id}</p>
-                        <p className="mt-0.5 text-[10px] text-muted">{order.channel}</p>
+                        <p className="mt-0.5 text-[11px] text-muted">{order.channel}</p>
                       </Td>
                       <Td>
                         <div className="flex items-center gap-2.5">
@@ -372,13 +372,13 @@ export function OrdersPage() {
                             <p className="max-w-36 truncate font-medium text-ink">
                               {customer?.name ?? 'Guest customer'}
                             </p>
-                            <p className="max-w-36 truncate text-[10px] text-muted">{customer?.email}</p>
+                            <p className="max-w-36 truncate text-[11px] text-muted">{customer?.email}</p>
                           </div>
                         </div>
                       </Td>
                       <Td className="whitespace-nowrap text-[11.5px] text-muted">{formatDate(order.date)}</Td>
                       <Td align="center">
-                        <span className="rounded-md bg-soft px-1.5 py-0.5 text-[10.5px] font-semibold text-muted ring-1 ring-line">
+                        <span className="rounded-md bg-soft px-1.5 py-0.5 text-[11.5px] font-semibold text-muted ring-1 ring-line">
                           {units} unit{units === 1 ? '' : 's'}
                         </span>
                       </Td>
@@ -529,8 +529,8 @@ function OrderDetail({
           <Avatar name={customer?.name ?? 'Guest'} size="lg" />
           <div className="min-w-0 flex-1">
             <p className="text-[13px] font-semibold text-ink">{customer?.name ?? 'Guest customer'}</p>
-            <p className="text-[10.5px] text-muted">{customer?.email ?? 'No email available'}</p>
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10.5px] text-muted">
+            <p className="text-[11.5px] text-muted">{customer?.email ?? 'No email available'}</p>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-muted">
               {customer?.phone ? (
                 <span className="flex items-center gap-1">
                   <Phone className="size-3" />
@@ -570,7 +570,7 @@ function OrderDetail({
               <ProductThumb category={item.category} size="md" />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[12px] font-semibold text-ink">{item.name}</p>
-                <p className="mt-0.5 text-[10.5px] text-muted">
+                <p className="mt-0.5 text-[11.5px] text-muted">
                   {item.category} · {item.quantity} × {formatPrice(item.unitPrice)}
                 </p>
               </div>
@@ -619,7 +619,7 @@ function OrderDetail({
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="space-y-1.5">
-            <span className="block text-[10.5px] font-semibold text-muted">Order status</span>
+            <span className="block text-[11.5px] font-semibold text-muted">Order status</span>
             <select
               value={draftStatus}
               onChange={(event) => onStatusChange(event.target.value as OrderStatus)}
@@ -633,7 +633,7 @@ function OrderDetail({
             </select>
           </label>
           <label className="space-y-1.5">
-            <span className="block text-[10.5px] font-semibold text-muted">Payment status</span>
+            <span className="block text-[11.5px] font-semibold text-muted">Payment status</span>
             <select
               value={draftPayment}
               onChange={(event) => onPaymentChange(event.target.value as PaymentStatus)}
@@ -679,7 +679,7 @@ function OrderDetail({
                   <p className={cn('text-[11.5px] font-semibold', step.danger ? 'text-danger' : 'text-ink')}>
                     {step.label}
                   </p>
-                  <p className="mt-0.5 text-[10px] text-muted">{step.detail}</p>
+                  <p className="mt-0.5 text-[11px] text-muted">{step.detail}</p>
                 </div>
               </li>
             ))}
@@ -687,7 +687,7 @@ function OrderDetail({
         </div>
       </div>
 
-      <div className="flex items-center gap-2 rounded-xl border border-line bg-soft px-3.5 py-3 text-[10.5px] text-muted">
+      <div className="flex items-center gap-2 rounded-xl border border-line bg-soft px-3.5 py-3 text-[11.5px] text-muted">
         {issue ? (
           <>
             <AlertTriangle className="size-3.5 shrink-0 text-danger" />

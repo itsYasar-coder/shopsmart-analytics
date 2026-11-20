@@ -36,7 +36,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               The dashboard hit an unexpected error. This is a frontend demo, so refreshing the page
               will restore the mock dataset.
             </p>
-            <p className="mt-3 rounded-lg bg-soft px-3 py-2 text-left text-[10.5px] break-words text-muted">
+            <p className="mt-3 rounded-lg bg-soft px-3 py-2 text-left text-[11.5px] break-words text-muted">
               {this.state.message || 'Unknown rendering error'}
             </p>
             <Button

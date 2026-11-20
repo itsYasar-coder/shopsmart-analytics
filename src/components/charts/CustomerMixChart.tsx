@@ -29,7 +29,7 @@ export function CustomerMixChart({ data, height = 260 }: CustomerMixChartProps) 
           <CartesianGrid vertical={false} stroke={theme.grid} strokeDasharray="3 5" />
           <XAxis
             dataKey="label"
-            tick={{ fill: theme.axis, fontSize: 10.5 }}
+            tick={{ fill: theme.axis, fontSize: 11 }}
             tickLine={false}
             axisLine={false}
             minTickGap={12}
@@ -37,7 +37,7 @@ export function CustomerMixChart({ data, height = 260 }: CustomerMixChartProps) 
             dy={8}
           />
           <YAxis
-            tick={{ fill: theme.axis, fontSize: 10.5 }}
+            tick={{ fill: theme.axis, fontSize: 11 }}
             tickLine={false}
             axisLine={false}
             allowDecimals={false}

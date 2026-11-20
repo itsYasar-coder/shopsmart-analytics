@@ -204,7 +204,7 @@ export function CustomersPage() {
             <Badge tone="brand" dot>
               Customer intelligence
             </Badge>
-            <span className="text-[10.5px] font-medium text-muted">{range.label.split('·')[1]?.trim()}</span>
+            <span className="text-[11.5px] font-medium text-muted">{range.label.split('·')[1]?.trim()}</span>
           </div>
         }
         title="Customers"
@@ -375,7 +375,7 @@ export function CustomersPage() {
                         <Avatar name={customer.name} size="sm" />
                         <div className="min-w-0">
                           <p className="max-w-40 truncate font-semibold text-ink">{customer.name}</p>
-                          <p className="max-w-40 truncate text-[10px] text-muted">{customer.email}</p>
+                          <p className="max-w-40 truncate text-[11px] text-muted">{customer.email}</p>
                         </div>
                       </div>
                     </Td>
@@ -484,7 +484,7 @@ function CustomerProfile({
           </div>
           <p className="mt-0.5 text-[11px] text-muted">{customer.email}</p>
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[10.5px] text-muted">
+        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11.5px] text-muted">
           <span className="flex items-center gap-1">
             <Phone className="size-3" />
             {customer.phone}
@@ -517,15 +517,15 @@ function CustomerProfile({
 
       <div className="rounded-xl border border-line bg-surface p-4">
         <div className="flex items-center justify-between">
-          <p className="text-[10.5px] font-semibold tracking-[0.06em] text-muted uppercase">
+          <p className="text-[11.5px] font-semibold tracking-[0.06em] text-muted uppercase">
             VIP progress
           </p>
-          <span className="text-[10.5px] font-semibold text-violet tabular">
+          <span className="text-[11.5px] font-semibold text-violet tabular">
             {formatCurrency(customer.totalSpent)} / $5,000
           </span>
         </div>
         <Progress value={vipProgress} color="#8b5cf6" height="md" className="mt-2.5" />
-        <p className="mt-2 text-[10.5px] text-muted">
+        <p className="mt-2 text-[11.5px] text-muted">
           {vipProgress >= 100
             ? 'VIP tier achieved — this customer receives priority support and early offers.'
             : `${formatCurrency(5000 - customer.totalSpent)} more lifetime spend to reach VIP tier.`}
@@ -533,7 +533,7 @@ function CustomerProfile({
       </div>
 
       <div className="rounded-xl border border-line bg-soft px-4 py-3">
-        <p className="text-[10.5px] font-semibold tracking-[0.06em] text-muted uppercase">
+        <p className="text-[11.5px] font-semibold tracking-[0.06em] text-muted uppercase">
           Selected period
         </p>
         <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-muted">
@@ -557,7 +557,7 @@ function CustomerProfile({
           <h4 className="text-[11px] font-semibold tracking-[0.06em] text-muted uppercase">
             Recent orders
           </h4>
-          <span className="text-[10px] text-muted">{orders.length} lifetime</span>
+          <span className="text-[11px] text-muted">{orders.length} lifetime</span>
         </div>
         {orders.length === 0 ? (
           <EmptyState compact title="No orders yet" description="This customer has not placed an order." />
@@ -572,7 +572,7 @@ function CustomerProfile({
                 >
                   <div className="min-w-0 flex-1">
                     <p className="text-[11.5px] font-semibold text-brand">{order.id}</p>
-                    <p className="mt-0.5 text-[10px] text-muted">{formatDate(order.date)}</p>
+                    <p className="mt-0.5 text-[11px] text-muted">{formatDate(order.date)}</p>
                   </div>
                   <OrderStatusBadge status={order.orderStatus} />
                   <p className="text-[11.5px] font-semibold text-ink tabular">
@@ -586,7 +586,7 @@ function CustomerProfile({
         )}
       </div>
 
-      <div className="flex items-center gap-2 rounded-xl border border-line bg-soft px-3.5 py-3 text-[10.5px] text-muted">
+      <div className="flex items-center gap-2 rounded-xl border border-line bg-soft px-3.5 py-3 text-[11.5px] text-muted">
         <Wallet className="size-3.5 shrink-0 text-brand" />
         Lifetime spend counts valid orders only. Cancelled, returned and refunded orders are excluded
         from value calculations.

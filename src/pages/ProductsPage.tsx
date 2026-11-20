@@ -271,7 +271,7 @@ export function ProductsPage() {
             <Badge tone="brand" dot>
               Catalog management
             </Badge>
-            <span className="text-[10.5px] font-medium text-muted">
+            <span className="text-[11.5px] font-medium text-muted">
               {products.length} products · {categories.length} categories
             </span>
           </div>
@@ -424,7 +424,7 @@ export function ProductsPage() {
                         <ProductThumb category={product.category} size="md" />
                         <div className="min-w-0">
                           <p className="max-w-52 truncate font-semibold text-ink">{product.name}</p>
-                          <p className="mt-0.5 text-[10.5px] text-muted">{product.sku}</p>
+                          <p className="mt-0.5 text-[11.5px] text-muted">{product.sku}</p>
                         </div>
                       </div>
                     </Td>
@@ -433,11 +433,11 @@ export function ProductsPage() {
                     </Td>
                     <Td align="right">
                       <p className="font-semibold text-ink tabular">{formatPrice(product.price)}</p>
-                      <p className="mt-0.5 text-[10.5px] text-muted tabular">cost {formatPrice(product.cost)}</p>
+                      <p className="mt-0.5 text-[11.5px] text-muted tabular">cost {formatPrice(product.cost)}</p>
                     </Td>
                     <Td align="right">
                       <p className="font-semibold text-ink tabular">{formatNumber(product.stock)}</p>
-                      <p className="mt-0.5 text-[10px] text-muted">units</p>
+                      <p className="mt-0.5 text-[11px] text-muted">units</p>
                     </Td>
                     <Td align="right" className="font-medium tabular">{formatNumber(product.units)}</Td>
                     <Td align="right" className="font-semibold text-ink tabular">{formatCurrency(product.revenue)}</Td>
@@ -481,7 +481,7 @@ export function ProductsPage() {
         )}
       </Card>
 
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-line bg-surface/60 px-4 py-3 text-[10.5px] text-muted">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-xl border border-line bg-surface/60 px-4 py-3 text-[11.5px] text-muted">
         <span className="flex items-center gap-1.5">
           <CircleDollarSign className="size-3.5 text-brand" />
           Revenue uses net merchandise value after discounts.

@@ -61,7 +61,7 @@ export function DonutChart({
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-[10px] font-medium tracking-wide text-muted uppercase">{centerLabel}</span>
+          <span className="text-[11px] font-medium tracking-wide text-muted uppercase">{centerLabel}</span>
           <span className="mt-0.5 text-lg font-bold tracking-tight text-ink tabular">
             {centerValue ?? valueFormatter(total)}
           </span>
@@ -85,7 +85,7 @@ export function DonutChart({
                 <span className="text-[11px] font-semibold text-ink tabular">
                   {valueFormatter(item.value)}
                 </span>
-                <span className="text-[10px] text-muted tabular">
+                <span className="text-[11px] text-muted tabular">
                   {formatShare(total > 0 ? (item.value / total) * 100 : 0, 0)}
                 </span>
               </div>

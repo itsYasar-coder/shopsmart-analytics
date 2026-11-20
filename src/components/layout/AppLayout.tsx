@@ -77,7 +77,7 @@ export function AppLayout() {
           </div>
         </main>
 
-        <footer className="mx-auto flex w-full max-w-[1600px] flex-col items-center justify-between gap-1.5 border-t border-line px-4 py-4 text-[10.5px] text-muted sm:flex-row sm:px-6 lg:px-7">
+        <footer className="mx-auto flex w-full max-w-[1600px] flex-col items-center justify-between gap-1.5 border-t border-line px-4 py-4 text-[11.5px] text-muted sm:flex-row sm:px-6 lg:px-7">
           <p>© 2026 ShopSmart Analytics · E-Commerce Business Intelligence</p>
           <p className="flex items-center gap-1.5">
             <span className="size-1.5 rounded-full bg-emerald-500" />

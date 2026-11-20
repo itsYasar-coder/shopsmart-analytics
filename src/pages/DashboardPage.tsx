@@ -41,6 +41,7 @@ import {
 } from '../lib/analytics'
 import { getGranularityForRange, getPreviousRange, getGreeting, formatDate } from '../lib/date'
 import {
+  formatCompactCurrency,
   formatCompactNumber,
   formatCurrency,
   formatNumber,
@@ -131,7 +132,7 @@ export function DashboardPage() {
             <Badge tone="brand" dot>
               Live workspace
             </Badge>
-            <span className="flex items-center gap-1.5 text-[10.5px] font-medium text-muted">
+            <span className="flex items-center gap-1.5 text-[11.5px] font-medium text-muted">
               <CalendarRange className="size-3" />
               {range.label.split('·')[1]?.trim()}
             </span>
@@ -216,7 +217,7 @@ export function DashboardPage() {
               type="button"
               onClick={() => setShowComparison((current) => !current)}
               className={cn(
-                'inline-flex h-7 items-center gap-1.5 rounded-lg border px-2.5 text-[10.5px] font-semibold transition-colors',
+                'inline-flex h-7 items-center gap-1.5 rounded-lg border px-2.5 text-[11.5px] font-semibold transition-colors',
                 showComparison
                   ? 'border-brand/20 bg-brand-soft text-brand'
                   : 'border-line bg-surface text-muted hover:bg-soft hover:text-ink-soft',
@@ -252,18 +253,18 @@ export function DashboardPage() {
         >
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-3 pt-1 pb-2">
             <span>
-              <span className="block text-[10px] font-medium tracking-wide text-muted uppercase">Period revenue</span>
+              <span className="block text-[11px] font-medium tracking-wide text-muted uppercase">Period revenue</span>
               <span className="text-sm font-bold text-ink tabular">{formatCurrency(summary.current.revenue)}</span>
             </span>
             <span>
-              <span className="block text-[10px] font-medium tracking-wide text-muted uppercase">Net profit</span>
+              <span className="block text-[11px] font-medium tracking-wide text-muted uppercase">Net profit</span>
               <span className="text-sm font-bold text-ink tabular">{formatCurrency(summary.current.profit)}</span>
             </span>
             <span>
-              <span className="block text-[10px] font-medium tracking-wide text-muted uppercase">Profit margin</span>
+              <span className="block text-[11px] font-medium tracking-wide text-muted uppercase">Profit margin</span>
               <span className="text-sm font-bold text-ink tabular">{margin.toFixed(1)}%</span>
             </span>
-            <span className="ml-auto hidden items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-[10px] font-semibold text-success sm:inline-flex">
+            <span className="ml-auto hidden items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-[11px] font-semibold text-success sm:inline-flex">
               <Flame className="size-3" />
               {summary.current.orders > 0 ? `${formatNumber(summary.current.orders)} orders` : 'Awaiting sales'}
             </span>
@@ -337,7 +338,7 @@ export function DashboardPage() {
                     <ProductThumb category={product.category} size="md" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[12.5px] font-semibold text-ink">{product.name}</p>
-                      <p className="mt-0.5 text-[10.5px] text-muted">
+                      <p className="mt-0.5 text-[11.5px] text-muted">
                         {product.category} · {formatNumber(product.units)} units sold
                       </p>
                       <Progress
@@ -350,11 +351,11 @@ export function DashboardPage() {
                     <div className="shrink-0 text-right">
                       <p className="text-[12px] font-bold text-ink tabular">{formatCurrency(product.revenue)}</p>
                       {growth === null ? (
-                        <p className="mt-0.5 text-[10px] text-muted">new seller</p>
+                        <p className="mt-0.5 text-[11px] text-muted">new seller</p>
                       ) : (
                         <p
                           className={cn(
-                            'mt-0.5 text-[10px] font-semibold tabular',
+                            'mt-0.5 text-[11px] font-semibold tabular',
                             growth >= 0 ? 'text-success' : 'text-danger',
                           )}
                         >
@@ -440,10 +441,10 @@ export function DashboardPage() {
             </Table>
           )}
           <div className="flex items-center justify-between border-t border-line px-5 py-3">
-            <p className="text-[10.5px] text-muted">
+            <p className="text-[11.5px] text-muted">
               Showing latest {recentOrders.length} of {formatNumber(rangeOrders.length)} orders
             </p>
-            <p className="flex items-center gap-1 text-[10.5px] text-muted">
+            <p className="flex items-center gap-1 text-[11.5px] text-muted">
               <span className="size-1.5 rounded-full bg-emerald-500" />
               Payment data synced
             </p>
@@ -485,9 +486,9 @@ function InsightMini({ label, value, hint }: { label: string; value: string; hin
   return (
     <div className="flex items-start justify-between gap-3 rounded-xl border border-line bg-surface/70 px-4 py-3.5 shadow-card">
       <div className="min-w-0">
-        <p className="text-[10px] font-semibold tracking-[0.06em] text-muted uppercase">{label}</p>
+        <p className="text-[11px] font-semibold tracking-[0.06em] text-muted uppercase">{label}</p>
         <p className="mt-1 truncate text-[13.5px] font-bold text-ink">{value}</p>
-        <p className="mt-0.5 truncate text-[10px] text-muted">{hint}</p>
+        <p className="mt-0.5 truncate text-[11px] text-muted">{hint}</p>
       </div>
       <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-soft text-muted ring-1 ring-line">
         <ArrowUpRight className="size-3.5" />
@@ -497,5 +498,5 @@ function InsightMini({ label, value, hint }: { label: string; value: string; hin
 }
 
 function formatCompactCurrencySafe(value: number): string {
-  return `$${formatCompactNumber(value)}`
+  return formatCompactCurrency(value)
 }

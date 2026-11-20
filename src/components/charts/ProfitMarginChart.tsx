@@ -42,7 +42,7 @@ export function ProfitMarginChart({ data, height = 250 }: ProfitMarginChartProps
           <CartesianGrid vertical={false} stroke={theme.grid} strokeDasharray="3 5" />
           <XAxis
             dataKey="label"
-            tick={{ fill: theme.axis, fontSize: 10.5 }}
+            tick={{ fill: theme.axis, fontSize: 11 }}
             tickLine={false}
             axisLine={false}
             minTickGap={18}
@@ -50,7 +50,7 @@ export function ProfitMarginChart({ data, height = 250 }: ProfitMarginChartProps
             dy={8}
           />
           <YAxis
-            tick={{ fill: theme.axis, fontSize: 10.5 }}
+            tick={{ fill: theme.axis, fontSize: 11 }}
             tickLine={false}
             axisLine={false}
             tickFormatter={(value: number) => `${Math.round(value)}%`}

@@ -8,7 +8,7 @@ export function NotFoundPage() {
       <div className="w-full max-w-lg text-center">
         <div className="mx-auto flex w-fit items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 shadow-sm">
           <BarChart3 className="size-3.5 text-brand" />
-          <span className="text-[10px] font-semibold tracking-[0.1em] text-muted uppercase">
+          <span className="text-[11px] font-semibold tracking-[0.1em] text-muted uppercase">
             ShopSmart Analytics
           </span>
         </div>

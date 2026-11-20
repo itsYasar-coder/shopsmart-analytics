@@ -125,7 +125,7 @@ export function SettingsPage() {
             <Badge tone="brand" dot>
               Workspace settings
             </Badge>
-            <span className="text-[10.5px] font-medium text-muted">Stored locally in your browser</span>
+            <span className="text-[11.5px] font-medium text-muted">Stored locally in your browser</span>
           </div>
         }
         title="Settings"
@@ -174,11 +174,11 @@ export function SettingsPage() {
               </span>
               <p className="text-[11.5px] font-semibold text-ink">Demo workspace</p>
             </div>
-            <p className="mt-2 text-[10.5px] leading-relaxed text-muted">
+            <p className="mt-2 text-[11.5px] leading-relaxed text-muted">
               ShopSmart Analytics is running entirely on local mock data. No backend or database is
               connected in this phase.
             </p>
-            <div className="mt-2.5 flex items-center gap-1.5 text-[10px] font-medium text-success">
+            <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-medium text-success">
               <span className="size-1.5 rounded-full bg-success" />
               All features available
             </div>
@@ -199,8 +199,8 @@ export function SettingsPage() {
                     <Avatar name={profile.name || currentUser.name} size="xl" />
                     <div className="min-w-0 flex-1">
                       <p className="text-[13px] font-semibold text-ink">{profile.name || 'Your name'}</p>
-                      <p className="mt-0.5 text-[10.5px] text-muted">{profile.email}</p>
-                      <p className="mt-1 text-[10px] text-muted">Member since {currentUser.joined}</p>
+                      <p className="mt-0.5 text-[11.5px] text-muted">{profile.email}</p>
+                      <p className="mt-1 text-[11px] text-muted">Member since {currentUser.joined}</p>
                     </div>
                     <label className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-line bg-surface px-3 py-2 text-[11px] font-semibold text-ink-soft shadow-sm transition-colors hover:bg-soft">
                       <Camera className="size-3.5" />
@@ -257,7 +257,7 @@ export function SettingsPage() {
                   </div>
 
                   <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4">
-                    <p className="text-[10px] text-muted">Photos and profile data are not uploaded.</p>
+                    <p className="text-[11px] text-muted">Photos and profile data are not uploaded.</p>
                     <Button variant="primary" size="sm" onClick={saveProfile}>
                       <Save className="size-3.5" />
                       Save profile
@@ -271,7 +271,7 @@ export function SettingsPage() {
                   title="Workspace access"
                   description="Your current plan and security posture."
                   action={
-                    <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2.5 py-1 text-[10px] font-semibold text-success">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2.5 py-1 text-[11px] font-semibold text-success">
                       <ShieldCheck className="size-3" />
                       Secure
                     </span>
@@ -281,12 +281,12 @@ export function SettingsPage() {
                   <div className="rounded-xl border border-line bg-surface p-3.5">
                     <p className="text-[9.5px] font-semibold tracking-[0.06em] text-muted uppercase">Plan</p>
                     <p className="mt-1 text-[13px] font-bold text-ink">Business Analytics</p>
-                    <p className="mt-0.5 text-[10px] text-muted">Demo license · 1 workspace</p>
+                    <p className="mt-0.5 text-[11px] text-muted">Demo license · 1 workspace</p>
                   </div>
                   <div className="rounded-xl border border-line bg-surface p-3.5">
                     <p className="text-[9.5px] font-semibold tracking-[0.06em] text-muted uppercase">Data refresh</p>
                     <p className="mt-1 text-[13px] font-bold text-ink">Live mock stream</p>
-                    <p className="mt-0.5 text-[10px] text-muted">Synced on every interaction</p>
+                    <p className="mt-0.5 text-[11px] text-muted">Synced on every interaction</p>
                   </div>
                   <div className="rounded-xl border border-line bg-surface p-3.5">
                     <p className="text-[9.5px] font-semibold tracking-[0.06em] text-muted uppercase">Security</p>
@@ -294,7 +294,7 @@ export function SettingsPage() {
                       <Lock className="size-3 text-muted" />
                       Local only
                     </p>
-                    <p className="mt-0.5 text-[10px] text-muted">No credentials stored</p>
+                    <p className="mt-0.5 text-[11px] text-muted">No credentials stored</p>
                   </div>
                 </div>
               </Card>
@@ -338,14 +338,14 @@ export function SettingsPage() {
                           </span>
                           <span className="min-w-0">
                             <span className="block text-[12px] font-semibold text-ink">{option.label}</span>
-                            <span className="block text-[10px] text-muted">{option.description}</span>
+                            <span className="block text-[11px] text-muted">{option.description}</span>
                           </span>
                         </div>
                       </button>
                     )
                   })}
                 </div>
-                <div className="mx-5 mb-5 flex items-start gap-2 rounded-lg border border-line bg-soft px-3 py-2.5 text-[10.5px] text-muted">
+                <div className="mx-5 mb-5 flex items-start gap-2 rounded-lg border border-line bg-soft px-3 py-2.5 text-[11.5px] text-muted">
                   <Sun className="mt-0.5 size-3.5 shrink-0 text-amber-500" />
                   The system theme follows your operating system preference and updates automatically.
                 </div>
@@ -399,7 +399,7 @@ export function SettingsPage() {
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <p className="text-[12px] font-semibold text-ink">Default date range</p>
-                      <p className="mt-0.5 text-[10.5px] text-muted">
+                      <p className="mt-0.5 text-[11.5px] text-muted">
                         Used when the workspace loads. Changing it updates the current period too.
                       </p>
                     </div>
@@ -492,7 +492,7 @@ export function SettingsPage() {
                   <div className="flex flex-col gap-2 rounded-xl border border-line bg-soft p-3.5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <p className="text-[12px] font-semibold text-ink">Reset products & orders</p>
-                      <p className="mt-0.5 text-[10.5px] text-muted">
+                      <p className="mt-0.5 text-[11.5px] text-muted">
                         Reverts all edits, status changes and deletions to the seed dataset.
                       </p>
                     </div>
@@ -504,7 +504,7 @@ export function SettingsPage() {
                   <div className="flex flex-col gap-2 rounded-xl border border-line bg-soft p-3.5 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <p className="text-[12px] font-semibold text-ink">Restore default preferences</p>
-                      <p className="mt-0.5 text-[10.5px] text-muted">
+                      <p className="mt-0.5 text-[11.5px] text-muted">
                         Brings back the 12-month default period and standard display options.
                       </p>
                     </div>
@@ -522,7 +522,7 @@ export function SettingsPage() {
                       Restore defaults
                     </Button>
                   </div>
-                  <p className="text-[10px] text-muted">
+                  <p className="text-[11px] text-muted">
                     Theme choice is managed separately under Appearance and stays saved.
                   </p>
                 </div>
@@ -571,7 +571,7 @@ export function SettingsPage() {
                     })
                   }
                 />
-                <div className="mt-2 flex items-start gap-2 rounded-lg border border-line bg-soft px-3 py-2.5 text-[10.5px] text-muted">
+                <div className="mt-2 flex items-start gap-2 rounded-lg border border-line bg-soft px-3 py-2.5 text-[11.5px] text-muted">
                   <Lock className="mt-0.5 size-3.5 shrink-0" />
                   No emails are sent in this phase. Preferences are stored locally and are ready to be
                   connected to a backend later.
@@ -689,7 +689,7 @@ function SettingRow({
         </span>
         <div>
           <p className="text-[12px] font-semibold text-ink">{title}</p>
-          <p className="mt-0.5 max-w-md text-[10.5px] leading-relaxed text-muted">{description}</p>
+          <p className="mt-0.5 max-w-md text-[11.5px] leading-relaxed text-muted">{description}</p>
         </div>
       </div>
       <div className="shrink-0 pt-0.5">{control}</div>
@@ -717,7 +717,7 @@ function NotificationToggle({
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-[12px] font-semibold text-ink">{title}</p>
-        <p className="mt-0.5 text-[10.5px] leading-relaxed text-muted">{description}</p>
+        <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted">{description}</p>
       </div>
       <Toggle checked={checked} onChange={onChange} label={title} />
     </div>

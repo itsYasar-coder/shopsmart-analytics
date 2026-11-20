@@ -35,7 +35,7 @@ export function Th({ children, className, align = 'left', ...props }: ThProps) {
   return (
     <th
       className={cn(
-        'px-5 py-3 text-[10.5px] font-semibold tracking-[0.06em] whitespace-nowrap text-muted uppercase',
+        'px-5 py-3 text-[11.5px] font-semibold tracking-[0.06em] whitespace-nowrap text-muted uppercase',
         align === 'right' && 'text-right',
         align === 'center' && 'text-center',
         className,

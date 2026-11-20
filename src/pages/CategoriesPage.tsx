@@ -85,7 +85,7 @@ export function CategoriesPage() {
             <Badge tone="brand" dot>
               Category intelligence
             </Badge>
-            <span className="text-[10.5px] font-medium text-muted">
+            <span className="text-[11.5px] font-medium text-muted">
               {range.label.split('·')[1]?.trim()}
             </span>
           </div>
@@ -122,13 +122,13 @@ export function CategoriesPage() {
               >
                 <div className="flex items-start justify-between gap-2">
                   <ProductThumb category={category.name} size="lg" />
-                  <span className="flex items-center gap-1 rounded-full bg-soft px-2 py-1 text-[10px] font-semibold text-muted ring-1 ring-line">
+                  <span className="flex items-center gap-1 rounded-full bg-soft px-2 py-1 text-[11px] font-semibold text-muted ring-1 ring-line">
                     {formatShare(category.share)}
                     <ArrowUpRight className="size-2.5 opacity-0 transition-opacity group-hover:opacity-100" />
                   </span>
                 </div>
                 <h3 className="mt-3 text-[13.5px] font-semibold text-ink">{category.name}</h3>
-                <p className="mt-0.5 text-[10.5px] text-muted">
+                <p className="mt-0.5 text-[11.5px] text-muted">
                   {category.products} products · {formatNumber(stockUnits)} in stock
                 </p>
                 <div className="mt-3 flex items-end justify-between gap-2">
@@ -136,11 +136,11 @@ export function CategoriesPage() {
                     {formatCurrency(category.revenue)}
                   </p>
                   {growth === null ? (
-                    <span className="text-[10px] text-muted">new</span>
+                    <span className="text-[11px] text-muted">new</span>
                   ) : (
                     <span
                       className={cn(
-                        'text-[10.5px] font-semibold tabular',
+                        'text-[11.5px] font-semibold tabular',
                         growth >= 0 ? 'text-success' : 'text-danger',
                       )}
                     >
@@ -149,7 +149,7 @@ export function CategoriesPage() {
                   )}
                 </div>
                 <Progress value={category.share} color={category.color} height="sm" className="mt-3" />
-                <div className="mt-2 flex items-center justify-between text-[10px] text-muted">
+                <div className="mt-2 flex items-center justify-between text-[11px] text-muted">
                   <span>{formatNumber(category.units)} units sold</span>
                   <span>{formatPercent(category.share, 1)} of revenue</span>
                 </div>
@@ -255,7 +255,7 @@ export function CategoriesPage() {
                       <ProductThumb category={category.name} size="sm" />
                       <div>
                         <p className="font-semibold text-ink">{category.name}</p>
-                        <p className="mt-0.5 text-[10.5px] text-muted">{formatNumber(category.products)} products</p>
+                        <p className="mt-0.5 text-[11.5px] text-muted">{formatNumber(category.products)} products</p>
                       </div>
                     </Link>
                   </Td>
@@ -270,7 +270,7 @@ export function CategoriesPage() {
                   <Td>
                     <div className="flex min-w-28 items-center gap-2">
                       <Progress value={category.share} color={category.color} height="xs" className="flex-1" />
-                      <span className="w-9 text-right text-[10.5px] text-muted tabular">{category.share.toFixed(0)}%</span>
+                      <span className="w-9 text-right text-[11.5px] text-muted tabular">{category.share.toFixed(0)}%</span>
                     </div>
                   </Td>
                   <Td align="right">

@@ -42,7 +42,7 @@ export function ChartTooltip({
   })
 
   return (
-    <div className="min-w-40 rounded-xl border border-line bg-surface/95 px-3.5 py-3 shadow-pop backdrop-blur">
+    <div className="min-w-40 rounded-xl border border-line bg-surface px-3.5 py-3 shadow-pop">
       <p className="mb-2 text-[11px] font-semibold tracking-wide text-ink">{heading}</p>
       <div className="space-y-1.5">
         {entries.map((entry, index) => (

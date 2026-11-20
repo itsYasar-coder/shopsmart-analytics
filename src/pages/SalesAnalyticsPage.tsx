@@ -129,7 +129,7 @@ export function SalesAnalyticsPage() {
             <Badge tone="brand" dot>
               Revenue intelligence
             </Badge>
-            <span className="flex items-center gap-1.5 text-[10.5px] font-medium text-muted">
+            <span className="flex items-center gap-1.5 text-[11.5px] font-medium text-muted">
               <CalendarRange className="size-3" />
               {range.label.split('·')[1]?.trim()}
             </span>
@@ -208,7 +208,7 @@ export function SalesAnalyticsPage() {
             type="button"
             onClick={() => setShowPrevious((current) => !current)}
             className={cn(
-              'inline-flex h-7 items-center gap-1.5 rounded-lg border px-2.5 text-[10.5px] font-semibold transition-colors',
+              'inline-flex h-7 items-center gap-1.5 rounded-lg border px-2.5 text-[11.5px] font-semibold transition-colors',
               showPrevious
                 ? 'border-brand/20 bg-brand-soft text-brand'
                 : 'border-line bg-surface text-muted hover:bg-soft hover:text-ink-soft',

@@ -33,7 +33,7 @@ export function CategoryBarChart({ data, height = 250 }: CategoryBarChartProps) 
         >
           <XAxis
             type="number"
-            tick={{ fill: theme.axis, fontSize: 10.5 }}
+            tick={{ fill: theme.axis, fontSize: 11 }}
             tickLine={false}
             axisLine={false}
             tickFormatter={(value: number) => formatCompactCurrency(value)}

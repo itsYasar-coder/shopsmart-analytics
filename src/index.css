@@ -13,7 +13,7 @@
   --line-strong: #d5dfec;
   --ink: #0b1b33;
   --ink-soft: #33465f;
-  --muted: #687b94;
+  --muted: #5c6f88;
   --brand: #2563eb;
   --brand-strong: #1d4ed8;
   --brand-soft: #eaf1ff;
@@ -199,19 +199,19 @@
   }
 
   .animate-fade-up {
-    animation: fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: fade-up 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
   .animate-fade-in {
-    animation: fade-in 220ms ease both;
+    animation: fade-in 220ms ease backwards;
   }
 
   .animate-scale-in {
-    animation: scale-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: scale-in 180ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
   .animate-slide-in {
-    animation: slide-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: slide-in 280ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
   .animate-shimmer {
