@@ -14,6 +14,7 @@ import type { SeriesPoint } from '../../types'
 import { formatCompactCurrency, formatCurrency } from '../../lib/format'
 import { ChartTooltip } from './ChartTooltip'
 import { useChartTheme } from './chartTheme'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 
 interface SalesOverviewChartProps {
   data: (SeriesPoint & { previousRevenue?: number })[]
@@ -28,6 +29,7 @@ export function SalesOverviewChart({
   showProfit = true,
   showPrevious = false,
 }: SalesOverviewChartProps) {
+  const reducedMotion = usePrefersReducedMotion()
   const theme = useChartTheme()
   const rawId = useId()
   const gradientId = `bars-${rawId.replace(/[:]/g, '')}`
@@ -75,7 +77,7 @@ export function SalesOverviewChart({
             fill={`url(#${gradientId})`}
             radius={[5, 5, 0, 0]}
             maxBarSize={30}
-            isAnimationActive
+            isAnimationActive={!reducedMotion}
             animationDuration={700}
           />
           {showProfit ? (
@@ -87,7 +89,7 @@ export function SalesOverviewChart({
               strokeWidth={2.2}
               dot={false}
               activeDot={{ r: 4, strokeWidth: 2 }}
-              isAnimationActive
+              isAnimationActive={!reducedMotion}
               animationDuration={800}
             />
           ) : null}
@@ -101,6 +103,7 @@ export function SalesOverviewChart({
               strokeDasharray="5 5"
               dot={false}
               activeDot={{ r: 3 }}
+              isAnimationActive={!reducedMotion}
               animationDuration={900}
             />
           ) : null}

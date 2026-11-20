@@ -11,6 +11,7 @@ import type { CategoryPerformance } from '../../types'
 import { formatCompactCurrency, formatCurrency } from '../../lib/format'
 import { ChartTooltip } from './ChartTooltip'
 import { useChartTheme } from './chartTheme'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 
 interface CategoryBarChartProps {
   data: CategoryPerformance[]
@@ -18,6 +19,7 @@ interface CategoryBarChartProps {
 }
 
 export function CategoryBarChart({ data, height = 250 }: CategoryBarChartProps) {
+  const reducedMotion = usePrefersReducedMotion()
   const theme = useChartTheme()
 
   return (
@@ -48,7 +50,9 @@ export function CategoryBarChart({ data, height = 250 }: CategoryBarChartProps) 
             content={<ChartTooltip valueFormatter={(value) => formatCurrency(value, true)} />}
             cursor={{ fill: theme.isDark ? 'rgba(255,255,255,0.035)' : 'rgba(15,34,62,0.03)' }}
           />
-          <Bar dataKey="revenue" name="Revenue" radius={[0, 6, 6, 0]} maxBarSize={22} animationDuration={750}>
+          <Bar dataKey="revenue" name="Revenue" radius={[0, 6, 6, 0]} maxBarSize={22}
+            isAnimationActive={!reducedMotion}
+            animationDuration={750}>
             {data.map((item) => (
               <Cell key={item.name} fill={item.color} />
             ))}

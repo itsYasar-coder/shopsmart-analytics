@@ -12,6 +12,7 @@ import { formatCompactCurrency, formatCurrency } from '../../lib/format'
 import type { ComparisonPoint } from '../../lib/analytics'
 import { ChartTooltip } from './ChartTooltip'
 import { useChartTheme } from './chartTheme'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 
 interface ComparisonChartProps {
   data: ComparisonPoint[]
@@ -32,6 +33,7 @@ export function ComparisonChart({
   previousLabel = 'Previous period',
   currency = true,
 }: ComparisonChartProps) {
+  const reducedMotion = usePrefersReducedMotion()
   const theme = useChartTheme()
 
   return (
@@ -81,6 +83,7 @@ export function ComparisonChart({
             strokeWidth={2.3}
             dot={false}
             activeDot={{ r: 4 }}
+            isAnimationActive={!reducedMotion}
             animationDuration={800}
           />
           <Line
@@ -92,6 +95,7 @@ export function ComparisonChart({
             strokeDasharray="5 5"
             dot={false}
             activeDot={{ r: 3 }}
+            isAnimationActive={!reducedMotion}
             animationDuration={900}
           />
         </LineChart>

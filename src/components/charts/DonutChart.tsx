@@ -2,6 +2,7 @@ import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import { formatCurrency, formatShare } from '../../lib/format'
 import { ChartTooltip } from './ChartTooltip'
 import { cn } from '../../lib/cn'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 
 export interface DonutDatum {
   name: string
@@ -30,6 +31,7 @@ export function DonutChart({
   legendColumns = 2,
   className,
 }: DonutChartProps) {
+  const reducedMotion = usePrefersReducedMotion()
   const total = data.reduce((sum, item) => sum + item.value, 0)
 
   return (
@@ -46,6 +48,7 @@ export function DonutChart({
               paddingAngle={2.5}
               cornerRadius={4}
               stroke="none"
+              isAnimationActive={!reducedMotion}
               animationDuration={750}
             >
               {data.map((item) => (

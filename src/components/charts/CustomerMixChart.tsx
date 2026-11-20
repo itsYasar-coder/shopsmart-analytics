@@ -11,6 +11,7 @@ import {
 import { formatNumber } from '../../lib/format'
 import { ChartTooltip } from './ChartTooltip'
 import { useChartTheme } from './chartTheme'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 
 interface CustomerMixChartProps {
   data: { label: string; newCustomers: number; returningCustomers: number }[]
@@ -18,6 +19,7 @@ interface CustomerMixChartProps {
 }
 
 export function CustomerMixChart({ data, height = 260 }: CustomerMixChartProps) {
+  const reducedMotion = usePrefersReducedMotion()
   const theme = useChartTheme()
 
   return (
@@ -58,6 +60,7 @@ export function CustomerMixChart({ data, height = 260 }: CustomerMixChartProps) 
             fill={theme.brand}
             radius={[0, 0, 0, 0]}
             maxBarSize={26}
+            isAnimationActive={!reducedMotion}
             animationDuration={700}
           />
           <Bar
@@ -67,6 +70,7 @@ export function CustomerMixChart({ data, height = 260 }: CustomerMixChartProps) 
             fill={theme.violet}
             radius={[4, 4, 0, 0]}
             maxBarSize={26}
+            isAnimationActive={!reducedMotion}
             animationDuration={800}
           />
         </BarChart>

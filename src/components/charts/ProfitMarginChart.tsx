@@ -10,6 +10,7 @@ import {
 } from 'recharts'
 import { ChartTooltip } from './ChartTooltip'
 import { useChartTheme } from './chartTheme'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 
 interface MarginPoint {
   label: string
@@ -23,6 +24,7 @@ interface ProfitMarginChartProps {
 }
 
 export function ProfitMarginChart({ data, height = 250 }: ProfitMarginChartProps) {
+  const reducedMotion = usePrefersReducedMotion()
   const theme = useChartTheme()
   const rawId = useId()
   const gradientId = `margin-${rawId.replace(/[:]/g, '')}`
@@ -68,6 +70,7 @@ export function ProfitMarginChart({ data, height = 250 }: ProfitMarginChartProps
             fill={`url(#${gradientId})`}
             dot={false}
             activeDot={{ r: 4 }}
+            isAnimationActive={!reducedMotion}
             animationDuration={750}
           />
         </AreaChart>

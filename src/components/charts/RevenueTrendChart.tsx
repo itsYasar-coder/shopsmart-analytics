@@ -14,6 +14,7 @@ import { formatCompactCurrency, formatCurrency } from '../../lib/format'
 import type { ComparisonPoint } from '../../lib/analytics'
 import { ChartTooltip } from './ChartTooltip'
 import { useChartTheme } from './chartTheme'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
 
 interface RevenueTrendChartProps {
   data: ComparisonPoint[]
@@ -28,6 +29,7 @@ export function RevenueTrendChart({
   showPrevious = false,
   showProfit = true,
 }: RevenueTrendChartProps) {
+  const reducedMotion = usePrefersReducedMotion()
   const theme = useChartTheme()
   const rawId = useId()
   const gradientId = `trend-${rawId.replace(/[:]/g, '')}`
@@ -77,6 +79,7 @@ export function RevenueTrendChart({
             strokeWidth={2.4}
             fill={`url(#${gradientId})`}
             activeDot={{ r: 4, strokeWidth: 2 }}
+            isAnimationActive={!reducedMotion}
             animationDuration={700}
           />
           {showProfit ? (
@@ -88,6 +91,7 @@ export function RevenueTrendChart({
               strokeWidth={2}
               dot={false}
               activeDot={{ r: 4, strokeWidth: 2 }}
+              isAnimationActive={!reducedMotion}
               animationDuration={800}
             />
           ) : null}
@@ -101,6 +105,7 @@ export function RevenueTrendChart({
               strokeDasharray="5 5"
               dot={false}
               activeDot={{ r: 3 }}
+              isAnimationActive={!reducedMotion}
               animationDuration={900}
             />
           ) : null}

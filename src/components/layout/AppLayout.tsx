@@ -46,6 +46,12 @@ export function AppLayout() {
 
   return (
     <div className="min-h-svh bg-app">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Skip to main content
+      </a>
       <Sidebar
         collapsed={collapsed}
         onToggleCollapse={() => setCollapsed((current) => !current)}
@@ -61,7 +67,11 @@ export function AppLayout() {
       >
         <Topbar onOpenMobile={() => setMobileOpen(true)} />
 
-        <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-5 sm:px-6 sm:py-6 lg:px-7">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-5 sm:px-6 sm:py-6 lg:px-7 focus:outline-none"
+        >
           <div key={location.pathname} className="animate-fade-up">
             <Outlet />
           </div>
