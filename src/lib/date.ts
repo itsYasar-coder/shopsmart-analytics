@@ -10,7 +10,12 @@ export const toDateKey = (date: Date): string => {
 }
 
 export const parseDate = (value: string): Date => {
+  // ISO strings with 'T' parse natively; MySQL DATETIME strings use a
+  // space separator ("2026-11-15 10:00:00") — normalise to ISO so they
+  // parse as local time. Date-only strings ("2026-11-15") keep the
+  // local-midnight constructor.
   if (value.includes('T')) return new Date(value)
+  if (value.includes(' ')) return new Date(value.replace(' ', 'T'))
   const [year, month, day] = value.split('-').map(Number)
   return new Date(year, month - 1, day)
 }

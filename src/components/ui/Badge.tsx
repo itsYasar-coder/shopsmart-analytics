@@ -49,9 +49,10 @@ export function Badge({ children, tone = 'neutral', dot = false, className }: Ba
 }
 
 const orderTones: Record<OrderStatus, BadgeTone> = {
+  Pending: 'warning',
   Delivered: 'success',
   Shipped: 'info',
-  Processing: 'warning',
+  Processing: 'brand',
   Cancelled: 'danger',
   Returned: 'violet',
 }
@@ -66,6 +67,7 @@ export function OrderStatusBadge({ status }: { status: OrderStatus }) {
 
 const paymentTones: Record<PaymentStatus, BadgeTone> = {
   Paid: 'success',
+  Successful: 'success',
   Pending: 'warning',
   Refunded: 'violet',
   Failed: 'danger',

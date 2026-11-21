@@ -55,8 +55,8 @@ const statusFilters: { value: 'all' | OrderStatus; label: string }[] = [
   { value: 'Returned', label: 'Returned' },
 ]
 
-const statusOptions: OrderStatus[] = ['Processing', 'Shipped', 'Delivered', 'Cancelled', 'Returned']
-const paymentOptions: PaymentStatus[] = ['Paid', 'Pending', 'Refunded', 'Failed']
+const statusOptions: OrderStatus[] = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled', 'Returned']
+const paymentOptions: PaymentStatus[] = ['Successful', 'Paid', 'Pending', 'Refunded', 'Failed']
 
 type SortKey = 'newest' | 'amount-desc' | 'amount-asc'
 
@@ -76,7 +76,7 @@ export function OrdersPage() {
 
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [draftStatus, setDraftStatus] = useState<OrderStatus>('Processing')
-  const [draftPayment, setDraftPayment] = useState<PaymentStatus>('Paid')
+  const [draftPayment, setDraftPayment] = useState<PaymentStatus>('Successful')
 
   useEffect(() => {
     const urlQuery = searchParams.get('q')
@@ -498,7 +498,10 @@ function OrderDetail({
     {
       label: order.paymentStatus === 'Refunded' ? 'Payment refunded' : 'Payment confirmed',
       detail: order.paymentStatus,
-      done: order.paymentStatus === 'Paid' || order.paymentStatus === 'Refunded',
+      done:
+        order.paymentStatus === 'Paid' ||
+        order.paymentStatus === 'Successful' ||
+        order.paymentStatus === 'Refunded',
       danger: order.paymentStatus === 'Failed',
     },
     {

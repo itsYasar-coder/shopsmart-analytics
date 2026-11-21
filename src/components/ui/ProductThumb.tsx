@@ -1,14 +1,17 @@
-import { BookOpen, Headphones, Home, Shirt } from 'lucide-react'
+import { BookOpen, Dumbbell, Headphones, Home, Shirt, Sparkles, Utensils } from 'lucide-react'
 import type { CategoryName } from '../../types'
 import { categoryIconColor } from '../../lib/format'
 import { cn } from '../../lib/cn'
 
-const iconMap = {
+const iconMap: Record<CategoryName, typeof Headphones> = {
   Electronics: Headphones,
   Fashion: Shirt,
   'Home Appliances': Home,
+  'Home & Kitchen': Utensils,
   Books: BookOpen,
-} as const
+  'Sports & Fitness': Dumbbell,
+  'Beauty & Personal Care': Sparkles,
+}
 
 const sizeMap = {
   sm: 'size-9 rounded-lg',

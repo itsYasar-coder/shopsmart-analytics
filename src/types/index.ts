@@ -1,10 +1,23 @@
-export type CategoryName = 'Electronics' | 'Fashion' | 'Home Appliances' | 'Books'
+// CategoryName mirrors the shopsmart_analytics.categories table
+// (verified via SHOW CREATE TABLE / SELECT 2026-11-21).
+export type CategoryName =
+  | 'Electronics'
+  | 'Fashion'
+  | 'Home Appliances'
+  | 'Home & Kitchen'
+  | 'Books'
+  | 'Sports & Fitness'
+  | 'Beauty & Personal Care'
 
 export type ProductStatus = 'Active' | 'Low Stock' | 'Out of Stock' | 'Draft'
 
-export type PaymentStatus = 'Paid' | 'Pending' | 'Refunded' | 'Failed'
+// PaymentStatus mirrors the payments.payment_status CHECK constraint
+// ('Successful' is the database term for a completed payment).
+export type PaymentStatus = 'Paid' | 'Successful' | 'Pending' | 'Refunded' | 'Failed'
 
-export type OrderStatus = 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled' | 'Returned'
+// OrderStatus mirrors the orders.order_status CHECK constraint
+// ('Pending' is a database status that live orders can carry).
+export type OrderStatus = 'Pending' | 'Processing' | 'Shipped' | 'Delivered' | 'Cancelled' | 'Returned'
 
 export type SalesChannel = 'Website' | 'Mobile App' | 'Marketplace'
 

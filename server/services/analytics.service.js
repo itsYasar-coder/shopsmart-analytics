@@ -4,32 +4,34 @@ import { query } from '../config/db.js'
  * ─────────────────────────────────────────────────────────────────────────
  *  ANALYTICS SQL LAYER (read-only)
  *
- *  ⚠️ SCHEMA NOTE (validate on first live connection):
- *  Queries are written against the documented schema:
- *    categories(id, name, slug, description, color, soft_color, icon)
- *    products(id, name, sku, category_id, price, cost_price, stock,
- *             status, created_at)
- *    customers(id, name, email, phone, city, joined_at)
- *    orders(id, customer_id, order_date, payment_status, order_status,
- *           channel, shipping_fee, discount, total)
- *    order_items(id, order_id, product_id, quantity, unit_price, unit_cost)
- *    payments(id, order_id, method, amount, status)
- *  `products.cost_price` and `order_items.unit_cost` are confirmed facts
- *  (user-verified). Every other column name must be validated with
- *  SHOW CREATE TABLE once database authentication is fixed — a mismatch
- *  will surface as a SQL error on the first endpoint call.
+ *  Schema verified via SHOW CREATE TABLE on 2026-11-21:
+ *    categories(category_id PK, category_name UNIQUE, description, created_at)
+ *    products(product_id PK, category_id FK, product_name, sku UNIQUE,
+ *             description, price, cost_price, stock_quantity,
+ *             created_at, updated_at)
+ *    customers(customer_id PK, first_name, last_name, email UNIQUE, phone,
+ *              city, state, created_at)
+ *    orders(order_id PK, customer_id FK, order_date DATETIME, order_status,
+ *           created_at) — status CHECK: Pending/Processing/Shipped/Delivered/
+ *           Cancelled/Returned
+ *    order_items(item_id PK, order_id FK, product_id FK, quantity,
+ *                unit_price, unit_cost, created_at)
+ *    payments(payment_id PK, order_id FK, payment_method, payment_status,
+ *             amount, transaction_reference, payment_date, created_at)
+ *           — method CHECK: UPI/Credit Card/Debit Card/Net Banking/Cash on
+ *             Delivery; status CHECK: Pending/Successful/Failed/Refunded
  *
- *  Business rules (mirror src/lib/analytics.ts in the frontend):
- *   - Revenue orders exclude Cancelled / Returned orders and Refunded
- *     payments (the dashboard footer says "Excludes cancelled & refunded").
- *   - Gross profit = revenue − Σ(quantity × unit_cost) using the
- *     historical unit_cost snapshot captured on each order item.
- *  All SQL is parameterized (`?` placeholders) — no string interpolation.
+ *  Business rule — mirrors src/lib/analytics.ts isRevenueOrder:
+ *   revenue orders exclude order_status Cancelled/Returned and payments
+ *   with payment_status Failed/Refunded.
+ *  Gross profit = Σ(quantity × (unit_price − unit_cost)) — historical unit
+ *  costs captured per order item (never current product costs).
+ *  Every value is parameterized — user input never enters SQL text.
  * ─────────────────────────────────────────────────────────────────────────
  */
 
 const REVENUE_FILTER =
-  "o.order_status NOT IN ('Cancelled', 'Returned') AND o.payment_status <> 'Refunded'"
+  "o.order_status NOT IN ('Cancelled', 'Returned') AND o.order_id NOT IN (SELECT order_id FROM payments WHERE payment_status IN ('Failed', 'Refunded'))"
 
 const toNum = (value) => (value == null ? 0 : Number(value))
 
@@ -64,8 +66,8 @@ export function resolveRange(preset = '30d') {
 
 function rangeClause(range) {
   if (!range.start) return { sql: '', params: [] }
-  // `order_date < start + 1 day` keeps the end date inclusive for both
-  // DATE and DATETIME columns.
+  // `order_date < start of next day` keeps the end date inclusive for
+  // DATETIME columns.
   const sql = ' AND o.order_date >= ? AND o.order_date < DATE_ADD(?, INTERVAL 1 DAY)'
   return { sql, params: [range.start, range.end] }
 }
@@ -74,12 +76,12 @@ function periodAggregate(range) {
   const { sql, params } = rangeClause(range)
   return query(
     `SELECT
-       COALESCE(SUM(o.total), 0) AS revenue,
-       COUNT(DISTINCT o.id) AS orders,
+       COUNT(DISTINCT o.order_id) AS orders,
        COALESCE(SUM(oi.quantity), 0) AS units,
+       COALESCE(SUM(oi.quantity * oi.unit_price), 0) AS revenue,
        COALESCE(SUM(oi.quantity * oi.unit_cost), 0) AS cost
      FROM orders o
-     LEFT JOIN order_items oi ON oi.order_id = o.id
+     LEFT JOIN order_items oi ON oi.order_id = o.order_id
      WHERE ${REVENUE_FILTER}${sql}`,
     params,
   )
@@ -110,10 +112,12 @@ function growth(current, previous) {
 }
 
 /** KPI summary for a preset range: current period, previous period and
- *  growth — the exact shape the dashboard StatCards need. */
+ *  growth — the shape the dashboard StatCards need. */
 export async function getKpiSummary(range) {
   const current = shapePeriod((await periodAggregate(range))[0])
-  const previous = shapePeriod((await periodAggregate({ start: range.previous?.start, end: range.previous?.end }))[0])
+  const previous = shapePeriod(
+    (await periodAggregate({ start: range.previous?.start, end: range.previous?.end }))[0],
+  )
 
   const [productsRow, customersRow] = await Promise.all([
     query('SELECT COUNT(*) AS count FROM products'),
@@ -121,7 +125,7 @@ export async function getKpiSummary(range) {
   ])
 
   return {
-    range: { preset: undefined, start: range.start, end: range.end, label: range.label },
+    range: { start: range.start, end: range.end, label: range.label },
     current,
     previous,
     growth: {
@@ -145,12 +149,12 @@ export async function getSalesByMonth(range) {
     `SELECT
        DATE_FORMAT(o.order_date, '%Y-%m') AS month,
        DATE_FORMAT(o.order_date, '%b %Y') AS label,
-       COALESCE(SUM(o.total), 0) AS revenue,
-       COALESCE(SUM(oi.quantity * oi.unit_cost), 0) AS cost,
-       COALESCE(SUM(oi.quantity), 0) AS units,
-       COUNT(DISTINCT o.id) AS orders
+       SUM(oi.quantity * oi.unit_price) AS revenue,
+       SUM(oi.quantity * (oi.unit_price - oi.unit_cost)) AS profit,
+       COUNT(DISTINCT o.order_id) AS orders,
+       SUM(oi.quantity) AS units
      FROM orders o
-     LEFT JOIN order_items oi ON oi.order_id = o.id
+     LEFT JOIN order_items oi ON oi.order_id = o.order_id
      WHERE ${REVENUE_FILTER}${sql}
      GROUP BY month, label
      ORDER BY month`,
@@ -160,33 +164,36 @@ export async function getSalesByMonth(range) {
     month: row.month,
     label: row.label,
     revenue: toNum(row.revenue),
-    profit: toNum(row.revenue) - toNum(row.cost),
+    profit: toNum(row.profit),
     orders: toNum(row.orders),
     units: toNum(row.units),
   }))
 }
 
-/** Best-selling products by revenue (profit uses the historical unit_cost). */
+/** Best-selling products by revenue (profit uses historical unit_cost). */
 export async function getTopProducts(range, limit = 6) {
   const { sql, params } = rangeClause(range)
   const rows = await query(
     `SELECT
-       p.id, p.name, p.sku, COALESCE(c.name, 'Uncategorised') AS category,
+       p.product_id AS id,
+       p.product_name AS name,
+       p.sku,
+       c.category_name AS category,
        SUM(oi.quantity) AS units,
        SUM(oi.quantity * oi.unit_price) AS revenue,
        SUM(oi.quantity * (oi.unit_price - oi.unit_cost)) AS profit
      FROM order_items oi
-     JOIN orders o ON o.id = oi.order_id
-     JOIN products p ON p.id = oi.product_id
-     LEFT JOIN categories c ON c.id = p.category_id
+     JOIN orders o ON o.order_id = oi.order_id
+     JOIN products p ON p.product_id = oi.product_id
+     JOIN categories c ON c.category_id = p.category_id
      WHERE ${REVENUE_FILTER}${sql}
-     GROUP BY p.id, p.name, p.sku, c.name
+     GROUP BY p.product_id, p.product_name, p.sku, c.category_name
      ORDER BY revenue DESC
      LIMIT ?`,
     [...params, limit],
   )
   return rows.map((row) => ({
-    id: row.id,
+    id: toNum(row.id),
     name: row.name,
     sku: row.sku,
     category: row.category,
@@ -201,25 +208,25 @@ export async function getCategoryPerformance(range) {
   const { sql, params } = rangeClause(range)
   const rows = await query(
     `SELECT
-       c.id, c.name, c.color,
+       c.category_id AS id,
+       c.category_name AS name,
        SUM(oi.quantity * oi.unit_price) AS revenue,
        SUM(oi.quantity * (oi.unit_price - oi.unit_cost)) AS profit,
        SUM(oi.quantity) AS units,
-       COUNT(DISTINCT o.id) AS orders
+       COUNT(DISTINCT o.order_id) AS orders
      FROM order_items oi
-     JOIN orders o ON o.id = oi.order_id
-     JOIN products p ON p.id = oi.product_id
-     JOIN categories c ON c.id = p.category_id
+     JOIN orders o ON o.order_id = oi.order_id
+     JOIN products p ON p.product_id = oi.product_id
+     JOIN categories c ON c.category_id = p.category_id
      WHERE ${REVENUE_FILTER}${sql}
-     GROUP BY c.id, c.name, c.color
+     GROUP BY c.category_id, c.category_name
      ORDER BY revenue DESC`,
     params,
   )
   const totalRevenue = rows.reduce((sum, row) => sum + toNum(row.revenue), 0)
   return rows.map((row) => ({
-    id: row.id,
+    id: toNum(row.id),
     name: row.name,
-    color: row.color,
     revenue: toNum(row.revenue),
     profit: toNum(row.profit),
     units: toNum(row.units),
@@ -246,25 +253,29 @@ export async function getOrderStatusDistribution(range) {
 export async function getPaymentDistributions(range) {
   const { sql, params } = rangeClause(range)
   const methods = await query(
-    `SELECT p.method AS method, COUNT(*) AS count, SUM(p.amount) AS amount
+    `SELECT p.payment_method AS method, COUNT(*) AS count, SUM(p.amount) AS amount
      FROM payments p
-     JOIN orders o ON o.id = p.order_id
+     JOIN orders o ON o.order_id = p.order_id
      WHERE ${REVENUE_FILTER}${sql}
-     GROUP BY p.method
+     GROUP BY p.payment_method
      ORDER BY amount DESC`,
     params,
   )
   const statuses = await query(
-    `SELECT p.status AS status, COUNT(*) AS count
+    `SELECT p.payment_status AS status, COUNT(*) AS count
      FROM payments p
-     JOIN orders o ON o.id = p.order_id
+     JOIN orders o ON o.order_id = p.order_id
      WHERE ${REVENUE_FILTER}${sql}
-     GROUP BY p.status
+     GROUP BY p.payment_status
      ORDER BY count DESC`,
     params,
   )
   return {
-    methods: methods.map((row) => ({ method: row.method, count: toNum(row.count), amount: toNum(row.amount) })),
+    methods: methods.map((row) => ({
+      method: row.method,
+      count: toNum(row.count),
+      amount: toNum(row.amount),
+    })),
     statuses: statuses.map((row) => ({ status: row.status, count: toNum(row.count) })),
   }
 }
@@ -274,25 +285,29 @@ export async function getCustomerAnalytics(range, limit = 5) {
   const { sql, params } = rangeClause(range)
   const totalRows = await query('SELECT COUNT(*) AS count FROM customers')
   const newRows = range.start
-    ? await query('SELECT COUNT(*) AS count FROM customers WHERE joined_at >= ?', [range.start])
+    ? await query('SELECT COUNT(*) AS count FROM customers WHERE created_at >= ?', [range.start])
     : [{ count: 0 }]
   const topRows = await query(
-    `SELECT c.id, c.name, c.city,
-       COUNT(DISTINCT o.id) AS orders,
-       SUM(o.total) AS spend
+    `SELECT
+       c.customer_id AS id,
+       TRIM(CONCAT(c.first_name, ' ', IFNULL(c.last_name, ''))) AS name,
+       c.city,
+       COUNT(DISTINCT o.order_id) AS orders,
+       SUM(oi.quantity * oi.unit_price) AS spend
      FROM customers c
-     JOIN orders o ON o.customer_id = c.id
+     JOIN orders o ON o.customer_id = c.customer_id
+     JOIN order_items oi ON oi.order_id = o.order_id
      WHERE ${REVENUE_FILTER}${sql}
-     GROUP BY c.id, c.name, c.city
+     GROUP BY c.customer_id, c.first_name, c.last_name, c.city
      ORDER BY spend DESC
      LIMIT ?`,
-    params,
+    [...params, limit],
   )
   return {
     total: toNum(totalRows[0]?.count),
     newInRange: toNum(newRows[0]?.count),
     topCustomers: topRows.map((row) => ({
-      id: row.id,
+      id: toNum(row.id),
       name: row.name,
       city: row.city,
       orders: toNum(row.orders),

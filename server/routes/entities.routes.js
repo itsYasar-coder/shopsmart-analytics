@@ -1,15 +1,15 @@
 import { Router } from 'express'
 import {
-  getAllCategories,
-  getAllProducts,
-  getAllCustomers,
-  getAllOrdersWithItems,
-} from '../services/entities.service.js'
+  listCategories,
+  listProducts,
+  listCustomers,
+  listOrders,
+} from '../controllers/entities.controller.js'
 
 export const entitiesRouter = Router()
 
 // Raw entity feeds for the frontend data layer (SELECT-only).
-entitiesRouter.get('/categories', getAllCategories)
-entitiesRouter.get('/products', getAllProducts)
-entitiesRouter.get('/customers', getAllCustomers)
-entitiesRouter.get('/orders', getAllOrdersWithItems)
+entitiesRouter.get('/categories', listCategories)
+entitiesRouter.get('/products', listProducts)
+entitiesRouter.get('/customers', listCustomers)
+entitiesRouter.get('/orders', listOrders)
