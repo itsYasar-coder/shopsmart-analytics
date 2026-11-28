@@ -1,6 +1,6 @@
 # ShopSmart Analytics
 
-A premium, fully responsive **E-Commerce Sales Analytics System** built as a BCA final-year project. Phase 1 is a complete frontend business-intelligence workspace powered by a single realistic mock dataset — no backend, MySQL, or external AI services are connected yet.
+A premium, fully responsive **E-Commerce Sales Analytics System** built as a BCA final-year project. The frontend is a complete 9-page business-intelligence workspace; a Node.js + Express 5 backend serves the `shopsmart_analytics` MySQL database through a read-only REST API. When the backend is unreachable, the dashboard automatically falls back to a clearly-labelled demo dataset.
 
 ![Stack](https://img.shields.io/badge/React-19-149eca) ![Stack](https://img.shields.io/badge/TypeScript-5.x-3178c6) ![Stack](https://img.shields.io/badge/Vite-8-646cff) ![Stack](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4) ![Stack](https://img.shields.io/badge/Recharts-3-22c55e)
 
@@ -27,7 +27,10 @@ A premium, fully responsive **E-Commerce Sales Analytics System** built as a BCA
 | Routing | React Router v7 |
 | Charts | Recharts v3 |
 | Icons | Lucide React |
+| Fonts | Inter Variable (self-hosted) |
 | Exports | Native Blob CSV + browser print-to-PDF |
+| Backend | Node.js + Express 5 · mysql2 · dotenv · CORS |
+| Database | MySQL 8.4 · `shopsmart_analytics` (SELECT-only user) |
 | Storage | `localStorage` for theme and preferences |
 
 ## Run the project
@@ -39,6 +42,16 @@ npm run dev
 ```
 
 Open the URL Vite prints (usually `http://localhost:5173`).
+
+**Backend (second terminal)** — copy `.env.example` to `.env` at the project root and fill in your MySQL credentials first:
+
+```bash
+cd server
+npm install
+npm run dev        # API on http://localhost:4000/api (SELECT-only DB user)
+```
+
+`GET /api/health` reports API + database status. With the backend running, the dashboard loads **live MySQL data**; without it, the app automatically falls back to the labelled demo dataset.
 
 Production checks:
 
@@ -78,6 +91,14 @@ src/
 ├── App.tsx              Route table
 ├── main.tsx             Provider composition
 └── index.css            Tailwind v4 setup, design tokens, animations
+
+server/                  Express 5 REST API (Node.js, ESM)
+├── server.js            Entry point — CORS, routes, error handling
+├── config/              env validation + mysql2 connection pool
+├── routes/              /api/health, /api/analytics/*, /api/orders, /api/entities/*
+├── controllers/         request/response handling
+├── services/            Parameterized SQL queries (read-only)
+└── middleware/          404 + central error handler
 ```
 
 ## Routing
@@ -105,7 +126,9 @@ src/
 - 6,800 orders over roughly 40 months, with weighted customers/categories, discounts, shipping, payment status and fulfilment status.
 - Orders are sorted newest first and customer join dates are derived from their first order.
 
-Every page imports data through `AppDataProvider`, so the KPI cards, charts, tables, reports and customer profiles are all calculated from the same orders. That is why changing an order status immediately updates revenue and fulfilment figures. Product/order edits live in React state for the session; refreshing the page restores the original seed data (or use **Settings → Demo controls → Reset demo data**).
+Every page imports data through `AppDataProvider`, so the KPI cards, charts, tables, reports and customer profiles are all calculated from the same orders. That is why changing an order status immediately updates revenue and fulfilment figures. Product/order edits live in React state for the session.
+
+**Live mode** — `AppDataProvider` first tries to load entities from the backend API (`/api/entities/*`). When the backend is unreachable, the app automatically falls back to the mock dataset and the UI clearly switches to demo labels (header badge, sidebar, footer). It never shows demo data as live.
 
 ## How the charts work
 
@@ -123,11 +146,17 @@ Chart components live in `src/components/charts`. Each chart receives pre-aggreg
 - **CSV** — built in the browser with a `Blob`, so no server is required.
 - **PDF** — opens a branded, print-optimised report window and triggers the browser print dialog; choose **Save as PDF**.
 
-## Phase 1 scope
+## Phase status
 
-This phase deliberately contains **no backend**. All data is in-memory mock data and all mutations are local. Theme and dashboard preferences persist in `localStorage`.
+- **Phase 1 — Frontend workspace**: complete (mock data engine, 9 pages, charts, CSV/PDF exports).
+- **Phase 2 — Backend & live data**: complete (Express 5 + MySQL REST API in `server/`, live integration with automatic demo fallback, schema-verified SQL).
+- **Next**: authentication with role-based access, read-write CRUD APIs (the DB user is currently SELECT-only), scheduled reports, and cloud deployment of the backend (Vercel frontend is already live).
 
-Natural Phase 2 additions: MySQL schema, Express/Node APIs, authentication, persisted CRUD, server-side report generation, and role-based access.
+## Deployment
+
+- **Frontend** — auto-deploys to Vercel from `main` (https://shopsmart-analytics.vercel.app). Optional env var: `VITE_API_BASE_URL` (defaults to `http://localhost:4000/api`).
+- **Backend** — deploy `server/` to Render/Railway (start command `npm start`, root directory `server`) and point `VITE_API_BASE_URL` at it.
+- **Database** — use a managed MySQL (e.g. Aiven free tier); import the schema dump with `mysqldump`. Keep the app user SELECT-only.
 
 ## Presentation tips
 
