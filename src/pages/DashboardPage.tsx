@@ -59,7 +59,7 @@ const sparkFrom = (series: SeriesPoint[], key: 'revenue' | 'orders' | 'units' | 
 }
 
 export function DashboardPage() {
-  const { orders, customers, products, categories, isLoading } = useAppData()
+  const { orders, customers, products, categories, isLoading, dataSource } = useAppData()
   const { range } = useDateRange()
   const { preferences } = usePreferences()
   const kpi = useKpiFormat()
@@ -129,8 +129,8 @@ export function DashboardPage() {
       <PageHeader
         eyebrow={
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone="brand" dot>
-              Live workspace
+            <Badge tone={dataSource === 'live' ? 'brand' : 'warning'} dot>
+              {dataSource === 'live' ? 'Live workspace' : 'Demo workspace · mock data'}
             </Badge>
             <span className="flex items-center gap-1.5 text-[11.5px] font-medium text-muted">
               <CalendarRange className="size-3" />

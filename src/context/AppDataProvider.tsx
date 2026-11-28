@@ -56,13 +56,14 @@ const AppDataContext = createContext<AppDataContextValue | null>(null)
  *
  * Live mode loads entities from the Express/MySQL API. The database user is
  * SELECT-only, so create/update/delete mutations stay in session memory —
- * they are labelled as session changes and "Reset data" re-fetches the live
- * snapshot.
+ * they are labelled as session changes and "Reset data" re-fetches the
+ * live snapshot.
  *
- * If the API is unreachable the provider exposes loadError and empty data;
- * it NEVER silently falls back to mock data. Demo data loads only through
- * the explicit switchToDemo action, and the layout footer + banner always
- * show which source is active.
+ * When the API is unreachable (e.g. a frontend-only deployment on Vercel
+ * without a hosted database), the provider automatically loads the demo
+ * dataset — the header badge, sidebar and footer always show which source
+ * is active, so demo data is clearly labelled and never presented as live.
+ * A page refresh re-attempts the live connection.
  */
 export function AppDataProvider({ children }: { children: ReactNode }) {
   const [dataSource, setDataSource] = useState<DataSource | null>(null)
@@ -90,14 +91,14 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     [],
   )
 
-  const loadLive = useCallback(async () => {
+  const loadLive = useCallback(async (): Promise<boolean> => {
     setIsLoading(true)
-    setLoadError(null)
     try {
       const snapshot = await fetchEntitySnapshot()
       applySnapshot(snapshot, 'live')
-    } catch (error) {
-      setLoadError(error instanceof Error ? error.message : 'Unknown error while loading data')
+      return true
+    } catch {
+      return false
     } finally {
       setIsLoading(false)
     }
@@ -114,13 +115,24 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     setIsLoading(false)
   }, [])
 
+  // Load live data from the API first. When the backend is unreachable
+  // (e.g. a frontend-only deployment without a hosted database), fall back
+  // automatically to the clearly-labelled demo dataset — the header badge,
+  // sidebar and footer always show which source is active, so demo data is
+  // never presented as live. A refresh re-attempts the live connection.
   useEffect(() => {
-    void loadLive()
-  }, [loadLive])
+    void (async () => {
+      const connected = await loadLive()
+      if (!connected) loadDemo()
+    })()
+  }, [loadLive, loadDemo])
 
   const retryLoad = useCallback(() => {
-    void loadLive()
-  }, [loadLive])
+    void (async () => {
+      const connected = await loadLive()
+      if (!connected) loadDemo()
+    })()
+  }, [loadLive, loadDemo])
 
   const switchToDemo = useCallback(() => {
     loadDemo()

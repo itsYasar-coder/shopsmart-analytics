@@ -22,7 +22,7 @@ interface SidebarProps {
 }
 
 export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile }: SidebarProps) {
-  const { orders } = useAppData()
+  const { orders, dataSource } = useAppData()
   const processingCount = orders.filter((order) => order.orderStatus === 'Processing').length
 
   return (
@@ -140,11 +140,18 @@ export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onCloseMobile
                 <p className="text-[11.5px] font-semibold text-white">Store health</p>
               </div>
               <p className="mt-2 text-[11.5px] leading-relaxed text-[#8ea5c2]">
-                All systems operational. Your store is syncing beautifully.
+                {dataSource === 'demo'
+                  ? 'Demo workspace loaded — browsing the mock catalog data.'
+                  : 'All systems operational. Your store is syncing beautifully.'}
               </p>
-              <div className="mt-2.5 flex items-center gap-1.5 text-[11px] font-medium text-emerald-300">
+              <div
+                className={cn(
+                  'mt-2.5 flex items-center gap-1.5 text-[11px] font-medium',
+                  dataSource === 'demo' ? 'text-amber-300' : 'text-emerald-300',
+                )}
+              >
                 <CircleDot className="size-3" />
-                Live · synced 2 min ago
+                {dataSource === 'demo' ? 'Demo mode · mock data' : 'Live · synced 2 min ago'}
               </div>
             </div>
           </div>
