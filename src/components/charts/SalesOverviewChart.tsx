@@ -84,7 +84,7 @@ export function SalesOverviewChart({
           <Bar
             yAxisId="left"
             dataKey="revenue"
-            name="Revenue · left axis"
+            name="Revenue"
             fill={`url(#${gradientId})`}
             radius={[5, 5, 0, 0]}
             maxBarSize={30}
@@ -96,7 +96,7 @@ export function SalesOverviewChart({
               yAxisId="right"
               type="monotone"
               dataKey="profit"
-              name="Profit · right axis"
+              name="Profit"
               stroke={theme.profit}
               strokeWidth={2.2}
               dot={false}
@@ -110,7 +110,7 @@ export function SalesOverviewChart({
               yAxisId="left"
               type="monotone"
               dataKey="previousRevenue"
-              name="Previous period · left axis"
+              name="Previous period"
               stroke={theme.previous}
               strokeWidth={1.6}
               strokeDasharray="5 5"

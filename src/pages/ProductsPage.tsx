@@ -33,7 +33,15 @@ import { formatCurrency, formatNumber, formatPrice } from '../lib/format'
 import { computeProductPerformance, filterOrdersByRange } from '../lib/analytics'
 import type { CategoryName, Product, ProductStatus } from '../types'
 
-const categoryOptions: CategoryName[] = ['Electronics', 'Fashion', 'Home Appliances', 'Books']
+const categoryOptions: CategoryName[] = [
+  'Electronics',
+  'Fashion',
+  'Home Appliances',
+  'Home & Kitchen',
+  'Books',
+  'Sports & Fitness',
+  'Beauty & Personal Care',
+]
 const statusOptions: ProductStatus[] = ['Active', 'Low Stock', 'Out of Stock', 'Draft']
 
 const PAGE_SIZE = 8

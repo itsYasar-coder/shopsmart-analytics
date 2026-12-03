@@ -110,12 +110,12 @@ export function Topbar({ onOpenMobile }: TopbarProps) {
           </button>
 
           <div className="order-2 min-w-0 flex-1 sm:order-none lg:flex-none">
-            <div className="hidden items-center gap-1 text-[11px] font-medium text-muted sm:flex">
+            <div className="hidden items-center gap-1.5 text-[10px] font-semibold tracking-[0.12em] text-muted uppercase sm:flex">
               <span>ShopSmart</span>
               <ChevronRight className="size-2.5" />
               <span>{meta.description}</span>
             </div>
-            <h2 className="truncate text-[15px] font-semibold tracking-tight text-ink sm:text-base">
+            <h2 className="truncate text-[16px] font-bold tracking-tight text-ink">
               {meta.title}
             </h2>
           </div>

@@ -95,7 +95,7 @@ export function DashboardPage() {
     () => new Map(customers.map((customer) => [customer.id, customer])),
     [customers],
   )
-  const recentOrders = rangeOrders.slice(0, 6)
+  const recentOrders = rangeOrders.slice(0, 5)
   const totalCategoryRevenue = categoryPerformance.reduce((sum, category) => sum + category.revenue, 0)
   const hasPrevious = summary.previous.orders > 0
   const margin = summary.current.revenue > 0 ? (summary.current.profit / summary.current.revenue) * 100 : 0
@@ -128,8 +128,8 @@ export function DashboardPage() {
     <div className="space-y-5 sm:space-y-6">
       <PageHeader
         eyebrow={
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge tone={dataSource === 'live' ? 'brand' : 'warning'} dot>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Badge tone={dataSource === 'live' ? 'success' : 'warning'} dot>
               {dataSource === 'live' ? 'Live workspace' : 'Demo workspace · mock data'}
             </Badge>
             <span className="flex items-center gap-1.5 text-[11.5px] font-medium text-muted">
@@ -159,11 +159,11 @@ export function DashboardPage() {
           label="Total Revenue"
           value={kpi.money(summary.current.revenue)}
           icon={Wallet}
-          iconClassName="bg-blue-50 text-blue-600 ring-blue-100 dark:bg-blue-500/10 dark:text-blue-400 dark:ring-blue-500/15"
+          iconClassName="bg-indigo-50 text-indigo-600 ring-indigo-100 dark:bg-indigo-500/10 dark:text-indigo-400 dark:ring-indigo-500/15"
           change={hasPrevious ? summary.growth.revenue : null}
           comparisonLabel={hasPrevious ? 'vs prev. period' : 'No prior period'}
           sparkData={sparkFrom(series, 'revenue')}
-          sparkColor="#2563eb"
+          sparkColor="#4f46e5"
         />
         <StatCard
           label="Total Orders"
@@ -251,25 +251,18 @@ export function DashboardPage() {
             </div>
           }
         >
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-3 pt-1 pb-2">
-            <span>
-              <span className="block text-[11px] font-medium tracking-wide text-muted uppercase">Period revenue</span>
-              <span className="text-sm font-bold text-ink tabular">{formatCurrency(summary.current.revenue)}</span>
-            </span>
-            <span>
-              <span className="block text-[11px] font-medium tracking-wide text-muted uppercase">Net profit</span>
-              <span className="text-sm font-bold text-ink tabular">{formatCurrency(summary.current.profit)}</span>
-            </span>
-            <span>
-              <span className="block text-[11px] font-medium tracking-wide text-muted uppercase">Profit margin</span>
-              <span className="text-sm font-bold text-ink tabular">{margin.toFixed(1)}%</span>
-            </span>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-3 border-b border-line px-3 pb-4">
+            <MetricBlock label="Period revenue" value={formatCurrency(summary.current.revenue)} />
+            <MetricBlock label="Net profit" value={formatCurrency(summary.current.profit)} />
+            <MetricBlock label="Profit margin" value={`${margin.toFixed(1)}%`} accent />
             <span className="ml-auto hidden items-center gap-1.5 rounded-full bg-success-soft px-2.5 py-1 text-[11px] font-semibold text-success sm:inline-flex">
               <Flame className="size-3" />
               {summary.current.orders > 0 ? `${formatNumber(summary.current.orders)} orders` : 'Awaiting sales'}
             </span>
           </div>
-          <SalesOverviewChart data={series} height={285} showPrevious={showComparison} />
+          <div className="pt-4">
+            <SalesOverviewChart data={series} height={268} showPrevious={showComparison} />
+          </div>
         </ChartCard>
 
         <ChartCard
@@ -295,8 +288,8 @@ export function DashboardPage() {
                   value: category.revenue,
                   color: category.color,
                 }))}
-                height={196}
-                centerLabel="Category revenue"
+                height={200}
+                centerLabel="Revenue"
                 centerValue={formatCompactCurrencySafe(totalCategoryRevenue)}
                 legendColumns={2}
               />
@@ -316,9 +309,10 @@ export function DashboardPage() {
               <button
                 type="button"
                 onClick={() => navigate('/products')}
-                className="text-[11px] font-semibold text-brand hover:text-brand-strong"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand hover:text-brand-strong"
               >
                 View all
+                <ChevronRight className="size-3.5" />
               </button>
             }
           />
@@ -332,7 +326,7 @@ export function DashboardPage() {
                   previousRevenue > 0 ? ((product.revenue - previousRevenue) / previousRevenue) * 100 : null
                 return (
                   <li key={product.productId} className="flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-soft/60">
-                    <span className="w-4 shrink-0 text-center text-[11px] font-bold text-muted/70 tabular">
+                    <span className="w-4 shrink-0 text-center text-[10px] font-bold text-muted/70 tabular">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <ProductThumb category={product.category} size="md" />
@@ -345,7 +339,7 @@ export function DashboardPage() {
                         value={(product.revenue / topProductRevenue) * 100}
                         height="xs"
                         className="mt-2 max-w-44"
-                        color={index === 0 ? '#2563eb' : '#93b4ef'}
+                        color={index === 0 ? '#4f46e5' : '#a5b4fc'}
                       />
                     </div>
                     <div className="shrink-0 text-right">
@@ -452,7 +446,10 @@ export function DashboardPage() {
         </Card>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section
+        className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 xl:grid-cols-4"
+        aria-label="Period insights"
+      >
         <InsightMini
           label="Valid revenue"
           value={formatCurrency(
@@ -482,17 +479,23 @@ export function DashboardPage() {
   )
 }
 
+function MetricBlock({ label, value, accent = false }: { label: string; value: string; accent?: boolean }) {
+  return (
+    <span>
+      <span className="block text-[9.5px] font-semibold tracking-[0.08em] text-muted uppercase">{label}</span>
+      <span className={cn('mt-1 block text-[13px] font-bold tabular', accent ? 'text-success' : 'text-ink')}>
+        {value}
+      </span>
+    </span>
+  )
+}
+
 function InsightMini({ label, value, hint }: { label: string; value: string; hint: string }) {
   return (
-    <div className="flex items-start justify-between gap-3 rounded-xl border border-line bg-surface/70 px-4 py-3.5 shadow-card">
-      <div className="min-w-0">
-        <p className="text-[11px] font-semibold tracking-[0.06em] text-muted uppercase">{label}</p>
-        <p className="mt-1 truncate text-[13.5px] font-bold text-ink">{value}</p>
-        <p className="mt-0.5 truncate text-[11px] text-muted">{hint}</p>
-      </div>
-      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-soft text-muted ring-1 ring-line">
-        <ArrowUpRight className="size-3.5" />
-      </span>
+    <div className="bg-surface px-5 py-4">
+      <p className="text-[10px] font-semibold tracking-[0.08em] text-muted uppercase">{label}</p>
+      <p className="mt-1.5 truncate text-[15px] font-bold tracking-tight text-ink">{value}</p>
+      <p className="mt-0.5 truncate text-[11px] text-muted">{hint}</p>
     </div>
   )
 }

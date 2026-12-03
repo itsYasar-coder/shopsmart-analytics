@@ -100,11 +100,11 @@ function toCategory(row: Row, index: number): Category {
 
 /**
  * Product status is derived from real stock levels (the database has no
- * product status column): 0 → Out of Stock, ≤ 10 → Low Stock, else Active.
+ * product status column): 0 → Out of Stock, ≤ 20 → Low Stock, else Active.
  */
 function statusFromStock(stock: number): Product['status'] {
   if (stock === 0) return 'Out of Stock'
-  if (stock <= 10) return 'Low Stock'
+  if (stock <= 20) return 'Low Stock'
   return 'Active'
 }
 

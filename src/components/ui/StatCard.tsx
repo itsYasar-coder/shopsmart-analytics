@@ -34,9 +34,12 @@ export function StatCard({
   const hasChange = change !== null && change !== undefined
 
   return (
-    <Card hover className={cn('group relative overflow-hidden p-4.5 sm:p-5', className)}>
+    <Card
+      hover
+      className={cn('group relative overflow-hidden p-4.5 sm:p-5', className)}
+    >
       <div className="flex items-start justify-between gap-3">
-        <p className="pt-0.5 text-xs font-medium text-muted">{label}</p>
+        <p className="pt-0.5 text-[11.5px] font-semibold tracking-[0.01em] text-muted">{label}</p>
         <span
           className={cn(
             'grid size-9 shrink-0 place-items-center rounded-xl ring-1 ring-inset transition-transform duration-200 group-hover:scale-105',
@@ -47,14 +50,14 @@ export function StatCard({
         </span>
       </div>
 
-      <p className="mt-2.5 text-[1.55rem] leading-none font-bold tracking-tight text-ink tabular">{value}</p>
+      <p className="mt-3 text-[1.5rem] leading-none font-bold tracking-tight text-ink tabular">{value}</p>
 
       <div className="mt-3 flex min-h-5 items-center gap-2">
         {hasChange ? (
           <>
             <span
               className={cn(
-                'inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11px] font-semibold tabular',
+                'inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[10.5px] font-bold tabular',
                 positive
                   ? 'bg-success-soft text-success'
                   : 'bg-danger-soft text-danger',
@@ -63,16 +66,16 @@ export function StatCard({
               {positive ? <ArrowUpRight className="size-3" /> : <ArrowDownRight className="size-3" />}
               {formatPercent(change)}
             </span>
-            <span className="truncate text-[11px] text-muted">{comparisonLabel}</span>
+            <span className="truncate text-[10.5px] text-muted">{comparisonLabel}</span>
           </>
         ) : (
-          <span className="text-[11px] text-muted">{hint ?? comparisonLabel}</span>
+          <span className="text-[10.5px] text-muted">{hint ?? comparisonLabel}</span>
         )}
       </div>
 
       {sparkData && sparkData.length > 0 ? (
-        <div className="-mx-1 mt-3">
-          <Sparkline data={sparkData} color={sparkColor} height={34} />
+        <div className="-mx-1 mt-2.5 opacity-90">
+          <Sparkline data={sparkData} color={sparkColor} height={32} />
         </div>
       ) : null}
     </Card>

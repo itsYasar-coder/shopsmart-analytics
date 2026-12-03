@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { WifiOff } from 'lucide-react'
 import { Sidebar } from './Sidebar'
 import { Topbar } from './Topbar'
 import { Button } from '../ui/Button'
@@ -72,16 +73,23 @@ export function AppLayout() {
 
         {loadError !== null && (
           <div className="mx-auto w-full max-w-[1600px] px-4 pt-4 sm:px-6 lg:px-7">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/40 bg-danger-soft px-4 py-3">
-              <p className="text-[13px] text-ink-soft">
-                <span className="font-semibold text-ink">Cannot reach the API.</span> {loadError}
-              </p>
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warning/30 bg-warning-soft px-4 py-3">
+              <div className="flex min-w-0 items-start gap-2.5">
+                <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-lg bg-warning/15 text-warning">
+                  <WifiOff className="size-3.5" />
+                </span>
+                <p className="text-[13px] leading-relaxed text-ink-soft">
+                  <span className="font-semibold text-ink">Live API unavailable.</span>{' '}
+                  Showing the demo dataset so you can keep exploring.{' '}
+                  <span className="text-muted">({loadError})</span>
+                </p>
+              </div>
               <div className="flex items-center gap-2">
                 <Button size="sm" onClick={retryLoad}>
-                  Retry
+                  Retry connection
                 </Button>
                 <Button size="sm" variant="soft" onClick={switchToDemo}>
-                  Use demo data
+                  Continue with demo
                 </Button>
               </div>
             </div>

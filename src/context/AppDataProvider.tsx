@@ -97,7 +97,12 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       const snapshot = await fetchEntitySnapshot()
       applySnapshot(snapshot, 'live')
       return true
-    } catch {
+    } catch (error) {
+      setLoadError(
+        error instanceof Error && error.message
+          ? error.message
+          : 'The API did not respond. Check that the backend is running.',
+      )
       return false
     } finally {
       setIsLoading(false)
@@ -106,7 +111,6 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
 
   const loadDemo = useCallback(() => {
     setIsLoading(true)
-    setLoadError(null)
     setCategories(mockCategories)
     setProducts(mockProducts)
     setCustomers(mockCustomers)
@@ -135,6 +139,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   }, [loadLive, loadDemo])
 
   const switchToDemo = useCallback(() => {
+    // The user explicitly chose the demo dataset, so dismiss the API banner.
+    setLoadError(null)
     loadDemo()
   }, [loadDemo])
 
